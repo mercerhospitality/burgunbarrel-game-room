@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burgunbarrel Game Room</title>
+<meta name="claude:search" content="A wine bar game room with free browser games and no ads: a triangle golf tee peg game, Shut the Box, checkers, chess, mancala, tic tac toe, a barrel mini golf putting game, a blind tasting guessing game, a food and wine pairing game, a sommelier quiz and a grape memory match. Styled like an old oak tavern game shelf in burgundy and brass. Also called a bar arcade, pub games or wine trivia page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ece5,#160a0d);--ink:light-dark(#24130f,#f3e7df);--soft:light-dark(#6a4c44,#c4aca2);--wine:light-dark(#5b1a28,#3e0f1b);--wine2:light-dark(#7a2438,#8a2b41);--oak:light-dark(#8a5a35,#6f4428);--oakd:light-dark(#4b2e1a,#2b190e);--brass:#e0b450;--card:light-dark(#fffaf6,#221216);--line:light-dark(#e2d1c5,#3b2329)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:700;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.btn{background:var(--wine2);color:#fff}.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn:disabled{opacity:.4;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.note{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--wine);color:#f8ece4;padding:28px 0 44px;background-image:radial-gradient(circle at 85% -10%,rgba(224,180,80,.22),transparent 45%)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.mark{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:22px;letter-spacing:.5px}.mark span{color:var(--brass)}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}.top nav a{color:#f8ece4;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600}.top nav a:hover{background:rgba(255,255,255,.08)}
+.hero h1{font-size:clamp(40px,7vw,64px);max-width:13ch}
+.hero p.lede{font-size:18px;max-width:58ch;color:#ead6cb;margin:14px 0 0}
+.room{margin-top:38px}.room h2{font-size:26px;color:#fff3ea}.room p{margin:4px 0 14px;color:#dcc3b8}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.gcard{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;text-align:left;background:#2b1013;background:linear-gradient(180deg,#3a1519,#2a0f12);border:1px solid rgba(224,180,80,.25);border-radius:14px;padding:14px;color:#f8ece4;font-weight:400;min-height:118px;transition:transform .15s,border-color .15s}
+.gcard:hover{transform:translateY(-2px);border-color:var(--brass)}
+.gcard .ic{width:72px;height:72px;border-radius:12px;background:var(--oak);display:grid;place-items:center;box-shadow:inset 0 0 0 3px rgba(0,0,0,.18)}
+.gcard h3{font-size:19px;color:#fff}.gcard p{margin:4px 0 6px;font-size:14px;color:#dcc3b8;line-height:1.4}.gcard small{color:var(--brass);font-weight:700;font-size:13px}
+</style>
+<style>
+.snd{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;gap:6px}
+.snd button{background:#2b1013;color:#f8ece4;border:1px solid rgba(224,180,80,.45);font-size:14px;padding:0 12px;box-shadow:0 4px 14px rgba(0,0,0,.35)}.snd button[aria-pressed=false]{opacity:.65}
+footer{padding-bottom:84px!important}
+</style>
+<div class="snd" role="group" aria-label="Sound"><button id="mb"></button><button id="fb"></button></div>
+<header class="hero" id="home">
+ <div class="wrap">
+  <div class="top"><div class="mark">Burgun<span>barrel</span> Game Room</div>
+   <nav><a href="#tavern">Tavern table</a><a href="#arcade">Bar arcade</a><a href="#cellar">Wine cellar</a><a href="#about">About us</a></nav></div>
+  <h1>Pull up a stool and play something.</h1>
+  <p class="lede">Old tavern games, a little bar arcade, and a cellar full of wine games that teach you something while you play. Free, no ads, no sign up. Just a round of something while the conversation keeps going.</p>
+  <div id="shelf"></div>
+ </div>
+</header>
+
+<style>
+#stage{padding:34px 0 56px;scroll-margin-top:0}
+.sthead{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:18px}
+.sthead h2{font-size:clamp(30px,5vw,44px)}.sthead p{margin:8px 0 0;max-width:68ch;color:var(--soft)}
+.duo{display:grid;gap:26px;align-items:start}@media(min-width:780px){.duo{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.big{font-family:Fraunces,Georgia,serif;font-size:44px;font-weight:800;margin:0;line-height:1}.big small{font-size:18px;font-family:Karla,sans-serif;color:var(--soft)}
+svg.tee{width:100%;max-width:520px;display:block;margin:auto}svg.tee g.h{cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;background:var(--oakd);padding:10px;border-radius:12px}
+.tile{height:84px;padding:0;background:linear-gradient(#f0d9a4,#d9b673);color:#3a2213;font-family:Fraunces,serif;font-size:clamp(20px,4vw,30px);border-radius:6px;transition:transform .12s}
+.tile.on{transform:translateY(-6px);box-shadow:0 0 0 3px var(--brass)}.tile.shut{background:#2a170c;color:#5a3b25;box-shadow:inset 0 3px 6px rgba(0,0,0,.6)}
+.dice{display:flex;gap:12px;margin:18px 0}.die{width:64px;height:64px;background:#fffaf2;border-radius:12px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;box-shadow:0 3px 0 #b9a58a}
+.die i{width:11px;height:11px;border-radius:50%;place-self:center}.die i.on{background:#5b1a28}
+</style>
+<section id="stage" hidden>
+ <div class="wrap">
+  <div class="sthead"><div><h2 id="stt"></h2><p id="str"></p></div><div class="row"><span class="note" id="stb"></span><button class="btn alt" id="back">All games</button></div></div>
+  <div id="play"></div>
+ </div>
+</section>
+
+<style>
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;max-width:560px;border:10px solid var(--oakd);border-radius:8px;margin:auto}
+.sq{padding:0;border-radius:0;min-height:0;position:relative;display:grid;place-items:center;font-size:clamp(22px,6.5vw,44px);line-height:1}
+.sq.l{background:#ecd6b6}.sq.d{background:#8a5a35}.sq.sel{background:#e0b450}.sq.last{box-shadow:inset 0 0 0 999px rgba(224,180,80,.35)}.sq.chk{background:#c0392b}
+.sq.t::after{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(40,20,10,.45)}
+.pw{color:#fffdf6;text-shadow:0 0 2px #000,0 1px 1px #000}.pb{color:#1b0f0a;text-shadow:0 0 2px rgba(255,240,220,.6)}
+.ck{width:76%;height:76%;border-radius:50%;display:grid;place-items:center;font-size:.55em;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.4)}
+.ck.r{background:#9b2335;color:#f5d27a}.ck.b{background:#1f1612;color:#e0b450;border:2px solid #5a4030}
+.mbox{background:var(--oak);border-radius:60px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,6fr) minmax(0,1fr);gap:10px;align-items:center;box-shadow:inset 0 0 0 6px var(--oakd)}
+.mrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.mpits{display:grid;gap:10px}
+.pit,.store{background:#3a2213;border-radius:50%;aspect-ratio:1;color:#f3e2c4;display:grid;place-items:center;font-family:Fraunces,serif;font-size:clamp(16px,3.5vw,26px);padding:0;box-shadow:inset 0 4px 8px rgba(0,0,0,.6)}
+.store{border-radius:40px;aspect-ratio:auto;height:100%;min-height:150px}.pit:disabled{opacity:1;cursor:default}.pit.go{box-shadow:inset 0 4px 8px rgba(0,0,0,.6),0 0 0 3px var(--brass)}
+.ttt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:380px;aspect-ratio:1;margin:auto;background:var(--oakd);padding:8px;border-radius:12px}
+.ttt button{background:#ecd6b6;border-radius:6px;font-family:Fraunces,serif;font-size:clamp(40px,12vw,72px);padding:0;color:#5b1a28}.ttt button.o{color:#2b190e}.ttt button.win{background:#e0b450}
+</style>
+
+<style>
+.golfwrap{background:var(--oakd);padding:10px;border-radius:16px}canvas#gc{width:100%;aspect-ratio:16/10;display:block;border-radius:10px;touch-action:none;cursor:crosshair}
+.gs{margin:12px 0;font-weight:700}
+table.sc{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px}table.sc td,table.sc th{border:1px solid var(--line);padding:6px;text-align:center}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:860px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:14px;font-weight:700}
+.qp{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,4vw,34px);line-height:1.15;margin:12px 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);padding:10px 14px;font-weight:600;line-height:1.3}
+.opt:hover:not(:disabled){border-color:var(--wine2)}.opt:disabled{cursor:default}.opt.right{background:#2f7a4a;border-color:#2f7a4a;color:#fff}.opt.wrong{background:#a5333f;border-color:#a5333f;color:#fff}
+.expl{margin-top:16px;padding:14px 16px;border-radius:12px;background:light-dark(#f3e4dc,#2e171c)}.expl b{color:var(--wine2)}
+.clues{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}.clues li{background:var(--bg);border-radius:10px;padding:10px 14px;border:1px solid var(--line)}.clues li b{color:var(--wine2);margin-right:6px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px}
+.mc{aspect-ratio:3/4;padding:8px;border-radius:12px;background:var(--wine2);color:transparent;font-weight:700;line-height:1.2;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px)}
+.mc.up{background:var(--card);color:var(--ink);border:2px solid var(--brass)}.mc.done{background:#2f7a4a;color:#fff}.mc small{display:block;font-size:12px;opacity:.8;margin-bottom:4px}
+</style>
+
+<style>
+#about{background:var(--oakd);color:#f3e2d6;padding:56px 0}
+#about .cols{display:grid;gap:30px}@media(min-width:820px){#about .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+#about h2{font-size:clamp(30px,5vw,42px);color:#fff}#about p{max-width:62ch;color:#e3cdbf}
+.offer{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:6px}
+.offer div{background:rgba(255,255,255,.05);border:1px solid rgba(224,180,80,.2);border-radius:12px;padding:14px}.offer b{display:block;color:var(--brass);font-family:Fraunces,serif;font-size:18px}
+footer{background:#120709;color:#bfa79c;padding:22px 0;font-size:14px}
+</style>
+<section id="about">
+ <div class="wrap cols">
+  <div>
+   <h2>About Burgunbarrel</h2>
+   <p>Burgunbarrel is a boutique wine bar in St. Andrews built around good wine, a well stacked charcuterie board, dips and spreads, salads and sandwiches, and the kind of evening where nobody is checking the time. We pour for the regulars who know exactly what they want and for the people who just found out they like Grenache.</p>
+   <p>The Game Room is our way of putting a little of that on the internet. Play a round while you wait on a friend, settle a chess grudge at the bar, or brush up before the next tasting so you can finally explain why the Pinot works with the mushrooms.</p>
+   <p class="note" style="color:#bfa79c">Best scores save on this device. Games here are free to play and always will be.</p>
+  </div>
+  <div class="offer">
+   <div><b>Wine by the glass</b>Old World, New World and whatever the staff is excited about this week.</div>
+   <div><b>Charcuterie and boards</b>Cured meats, cheeses, dips and spreads made for sharing.</div>
+   <div><b>Lunch</b>Salads and sandwiches for a slower midday.</div>
+   <div><b>Tastings</b>Guided flights where asking questions is the whole point.</div>
+   <div><b>Golden Hour</b>The early evening sweet spot. Ask the bar what is pouring.</div>
+   <div><b>Wine club</b>Bottles picked for you, plus a reason to come back.</div>
+   <div><b>Live music</b>Violin and jazz nights that keep the room warm.</div>
+   <div><b>Private events</b>Birthdays, rehearsal dinners and work nights out.</div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap row" style="justify-content:space-between"><span>Burgunbarrel, St. Andrews, Panama City, Florida</span><span>Please enjoy responsibly.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k){try{return JSON.parse(localStorage.getItem('bbgr_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('bbgr_'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+let cleanup=null,current=null;
+function best(id,v,low){const b=store.get(id);if(b==null||(low?v<b:v>b)){store.set(id,v);renderShelf();showBest();return true}return false}
+
+
+/* ---------- sound: soft wood, glass and stone, made in the page; music files in music/ ---------- */
+const Snd=(()=>{
+ const TR=[['music/cellar-lounge.mp3','Cellar Lounge'],['music/st-andrews-bossa.mp3','St. Andrews Bossa']];
+ let ac=null,out,mus,nb,el=null,ti=0,fx=store.get('fx')!==false,mu=store.get('mu')!==false;
+ function init(){if(ac){if(ac.state==='suspended')ac.resume();return}
+  try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  out=ac.createGain();out.gain.value=.8;const c=ac.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=4;out.connect(c);c.connect(ac.destination);
+  mus=ac.createGain();mus.gain.value=.0001;mus.connect(ac.destination);
+  nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ function t(f,at,dur,v,type,f2){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=type||'sine';o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+dur);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.004);g.gain.exponentialRampToValueAtTime(.0001,n+dur);o.connect(g);g.connect(out);o.start(n);o.stop(n+dur+.03)}
+ function h(at,dur,v,f,q,type,f2){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime+at;s.buffer=nb;b.type=type||'bandpass';b.frequency.setValueAtTime(f,n);if(f2)b.frequency.exponentialRampToValueAtTime(f2,n+dur);b.Q.value=q||1;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+dur);s.connect(b);b.connect(g);g.connect(out);s.start(n,Math.random()*.5);s.stop(n+dur+.03)}
+ const wood=(at,f,v)=>{t(f,at,.09,v,'sine',f*.8);t(f*2.7,at,.03,v*.35);h(at,.025,v*.7,f*4,1.5)};
+ const bell=(at,f,v,d)=>{t(f,at,d||.8,v);t(f*2.76,at,(d||.8)*.4,v*.25);t(f*4,at,.08,v*.15)};
+ const S={tap:()=>wood(0,520,.12),peg:()=>{t(300,0,.09,.2,'sine',720);wood(.09,400,.25)},place:()=>wood(0,260+Math.random()*40,.32),take:()=>{wood(0,250,.32);wood(.07,370,.22)},
+  crown:()=>{wood(0,260,.3);[784,988,1175].forEach((f,i)=>bell(.08+i*.08,f,.08))},check:()=>{bell(0,392,.12);bell(.13,370,.12)},
+  dice:n=>{for(let i=0;i<4+n*3;i++)wood(i*.05+Math.random()*.03,600+Math.random()*700,.22*(1-i*.06))},tile:n=>{for(let i=0;i<n;i++)wood(i*.09,190-i*8,.4)},
+  stones:n=>{for(let i=0;i<Math.min(n,14);i++){const f=1500+Math.random()*900;t(f,i*.055,.04,.09);h(i*.055,.02,.12,f*1.6,3)}},
+  chalk:()=>{h(0,.07,.16,3200,1.2);h(.09,.08,.14,2700,1.2)},putt:p=>{wood(0,330,.12+p*.3)},bounce:p=>wood(0,170+p*60,Math.min(.4,.06+p*.05)),
+  cup:()=>{wood(0,420,.25);wood(.07,340,.2);wood(.13,300,.14);bell(.2,880,.09)},flip:()=>{h(0,.07,.18,1400,.8,'bandpass',3200)},
+  pour:()=>{for(let i=0;i<7;i++)t(380+i*45+Math.random()*60,i*.055,.07,.09,'sine',560+i*60);h(0,.45,.05,900,.8)},
+  right:()=>{bell(0,659,.12);bell(.1,988,.12)},wrong:()=>{t(247,0,.2,.12,'triangle');t(208,.14,.3,.12,'triangle')},
+  clink:()=>{bell(0,2093,.09,1.1);bell(.03,2637,.07,1)},win:()=>{[523,659,784,1047].forEach((f,i)=>bell(i*.1,f,.11));S.clink&&setTimeout(()=>play('clink'),480)},lose:()=>{[392,349,311].forEach((f,i)=>t(f,i*.17,.32,.1,'triangle'))}};
+ function play(k,a){if(!fx)return;init();if(!ac)return;try{S[k](a||0)}catch(e){}}
+ function tune(){if(!mu){if(el){mus.gain.setTargetAtTime(.0001,ac.currentTime,.15);setTimeout(()=>{if(!mu&&el)el.pause()},500)}return}
+  init();if(!ac)return;
+  if(!el){el=new Audio();el.preload='auto';ac.createMediaElementSource(el).connect(mus);ti=Math.floor(Math.random()*TR.length);el.src=TR[ti][0];el.onended=()=>{ti=(ti+1)%TR.length;el.src=TR[ti][0];el.play().catch(()=>{})}}
+  mus.gain.setTargetAtTime(.3,ac.currentTime,.8);el.play().catch(()=>{})}
+ const ui=()=>{$('#mb').textContent=mu?'Music on':'Music off';$('#fb').textContent=fx?'Sounds on':'Sounds off';$('#mb').setAttribute('aria-pressed',mu);$('#fb').setAttribute('aria-pressed',fx)};
+ $('#mb').onclick=()=>{mu=!mu;store.set('mu',mu);ui();tune()};$('#fb').onclick=()=>{fx=!fx;store.set('fx',fx);ui();play('tap')};ui();
+ const first=e=>{if(e.target.closest&&e.target.closest('#mb'))return;tune();if(el&&!el.paused||!mu){removeEventListener('click',first);removeEventListener('keydown',first)}};
+ addEventListener('click',first);addEventListener('keydown',first);
+ document.addEventListener('visibilitychange',()=>{if(!el)return;if(document.hidden)el.pause();else if(mu)el.play().catch(()=>{})});
+ return{play,get state(){return{mu,fx,playing:!!el&&!el.paused,src:el&&el.src}}}})();
+window.__snd=Snd;const play=Snd.play;
+
+/* ---------- icons ---------- */
+const IC={
+tee:`<svg width="56" height="56" viewBox="0 0 56 56"><polygon points="28,6 52,48 4,48" fill="#c8945f" stroke="#3a2213" stroke-width="3" stroke-linejoin="round"/><circle cx="28" cy="20" r="4" fill="#c0392b"/><circle cx="22" cy="31" r="4" fill="#e0b450"/><circle cx="34" cy="31" r="4" fill="#2e6fa8"/><circle cx="16" cy="41" r="4" fill="#f3efe6"/><circle cx="28" cy="41" r="3" fill="#3a2213"/><circle cx="40" cy="41" r="4" fill="#3d8b5a"/></svg>`,
+box:`<svg width="56" height="56" viewBox="0 0 56 56"><rect x="4" y="14" width="48" height="28" rx="4" fill="#3a2213"/>${[0,1,2,3,4].map(i=>`<rect x="${8+i*8.6}" y="18" width="7" height="14" rx="1.5" fill="${i===2?'#2a170c':'#f0d9a4'}"/>`).join('')}<rect x="20" y="36" width="7" height="7" rx="1.5" fill="#fff"/><rect x="30" y="36" width="7" height="7" rx="1.5" fill="#fff"/></svg>`,
+checkers:`<svg width="56" height="56" viewBox="0 0 56 56"><rect x="6" y="6" width="44" height="44" fill="#ecd6b6"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>(r+c)%2?`<rect x="${6+c*11}" y="${6+r*11}" width="11" height="11" fill="#8a5a35"/>`:'').join('')).join('')}<circle cx="22.5" cy="11.5" r="4.5" fill="#9b2335"/><circle cx="33.5" cy="44.5" r="4.5" fill="#1f1612"/><circle cx="11.5" cy="33.5" r="4.5" fill="#9b2335"/></svg>`,
+chess:`<svg width="56" height="56" viewBox="0 0 56 56"><text x="28" y="44" font-size="42" text-anchor="middle" fill="#fffdf6" stroke="#2b190e" stroke-width="1.5">&#9822;&#xFE0E;</text></svg>`,
+mancala:`<svg width="56" height="56" viewBox="0 0 56 56"><rect x="3" y="14" width="50" height="28" rx="14" fill="#3a2213"/>${[0,1,2].map(i=>`<circle cx="${19+i*9}" cy="22" r="3.6" fill="#1a0d06"/><circle cx="${19+i*9}" cy="34" r="3.6" fill="#1a0d06"/>`).join('')}<rect x="7" y="19" width="6" height="18" rx="3" fill="#1a0d06"/><rect x="43" y="19" width="6" height="18" rx="3" fill="#1a0d06"/><circle cx="28" cy="22" r="1.6" fill="#e0b450"/><circle cx="19" cy="34" r="1.6" fill="#c0392b"/></svg>`,
+ttt:`<svg width="56" height="56" viewBox="0 0 56 56" stroke-linecap="round"><path d="M21 8v40M35 8v40M8 21h40M8 35h40" stroke="#3a2213" stroke-width="3"/><path d="M11 11l6 6M17 11l-6 6M39 39l6 6M45 39l-6 6" stroke="#7a2438" stroke-width="3"/><circle cx="28" cy="28" r="4" fill="none" stroke="#fff" stroke-width="3"/></svg>`,
+golf:`<svg width="56" height="56" viewBox="0 0 56 56"><rect x="4" y="6" width="48" height="44" rx="8" fill="#3f8a4c"/><circle cx="18" cy="34" r="9" fill="#7a4a28" stroke="#2a2a2a" stroke-width="2"/><circle cx="18" cy="34" r="5" fill="none" stroke="#3a2213" stroke-width="1.5"/><circle cx="40" cy="38" r="3.5" fill="#111"/><path d="M40 38V14l9 4-9 4" fill="#7a2438" stroke="#eee" stroke-width="1.5"/><circle cx="28" cy="44" r="3" fill="#c9a06a"/></svg>`,
+glass:`<svg width="56" height="56" viewBox="0 0 56 56"><path d="M17 8h22c0 15-4 23-11 23s-11-8-11-23z" fill="#7a2438" stroke="#f3e7df" stroke-width="2"/><path d="M28 31v13M20 46h16" stroke="#f3e7df" stroke-width="3" stroke-linecap="round"/><text x="28" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">?</text></svg>`,
+pair:`<svg width="56" height="56" viewBox="0 0 56 56"><path d="M6 40l20-16 4 16z" fill="#f0d27a" stroke="#3a2213" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="36" r="2" fill="#c9a24a"/><path d="M34 8h14c0 10-3 15-7 15s-7-5-7-15z" fill="#7a2438" stroke="#f3e7df" stroke-width="2"/><path d="M41 23v14M36 39h10" stroke="#f3e7df" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+quiz:`<svg width="56" height="56" viewBox="0 0 56 56"><path d="M23 4h10v10c5 3 7 8 7 14v20a4 4 0 01-4 4H20a4 4 0 01-4-4V28c0-6 2-11 7-14z" fill="#2b190e" stroke="#f3e7df" stroke-width="2"/><rect x="18" y="28" width="20" height="14" rx="2" fill="#f3e2c4"/><text x="28" y="39" font-size="11" font-weight="700" text-anchor="middle" fill="#7a2438">SOMM</text></svg>`,
+memory:`<svg width="56" height="56" viewBox="0 0 56 56"><rect x="6" y="10" width="22" height="32" rx="4" fill="#7a2438" stroke="#f3e7df" stroke-width="2" transform="rotate(-8 17 26)"/><rect x="26" y="12" width="22" height="32" rx="4" fill="#fffaf6" stroke="#e0b450" stroke-width="2" transform="rotate(7 37 28)"/><circle cx="37" cy="28" r="5" fill="#5b1a28"/></svg>`};
+
+/* ---------- registry ---------- */
+const ROOMS=[['tavern','The tavern table','Wooden classics that have lived on bar tops and kitchen tables for a few hundred years.'],['arcade','The bar arcade','The corner machine every good bar used to have, rebuilt for a wine bar.'],['cellar','The wine cellar','Games that sneak in some sommelier knowledge while you are busy trying to win.']];
+const G=[
+{id:'tee-game',room:'tavern',ic:'tee',name:'The Tee Game',blurb:'Fifteen holes, fourteen golf tees and a very old puzzle.',rules:'Tap a tee, then tap a glowing hole to jump it over its neighbor. The jumped tee comes out. Keep going until no jumps are left. One tee left is genius level.',fmt:v=>`Best: ${v} tee${v>1?'s':''} left`,run:teeGame},
+{id:'shut-the-box',room:'tavern',ic:'box',name:'Shut the Box',blurb:'Roll two dice and flip down the numbered tiles. An old pub favorite.',rules:'Roll, then flip any open tiles that add up to your roll. Once 7, 8 and 9 are down you can roll one die. When a roll cannot be matched, your score is what is still standing. Lowest wins, zero means you shut the box.',fmt:v=>`Best: ${v} points`,run:shutBox},
+{id:'checkers',room:'tavern',ic:'checkers',name:'Checkers',blurb:'The back corner classic. Play the house or a friend across the bar.',rules:'Red moves first and up the board on the dark squares. Jumps are required, and you keep jumping if you can. Reach the far row to crown a king, which moves both ways.',fmt:v=>`Wins over the house: ${v}`,run:checkers},
+{id:'chess',room:'tavern',ic:'chess',name:'Chess',blurb:'A full board with real rules. The house plays a friendly game.',rules:'Tap a piece to see where it can go, then tap a square. Castling, en passant and promotion all work, and pawns promote to a queen. Play the house or pass the phone across the table.',fmt:v=>`Wins over the house: ${v}`,run:chess},
+{id:'mancala',room:'tavern',ic:'mancala',name:'Mancala',blurb:'Stones, pits and a lot of counting under your breath.',rules:'Pick one of your pits on the bottom row and sow its stones counterclockwise, one per pit, into your store on the right. End in your store and you go again. End in an empty pit on your side and you capture the stones across from it. Most stones in your store wins.',fmt:v=>`Best store: ${v} stones`,run:mancala},
+{id:'tic-tac-toe',room:'tavern',ic:'ttt',name:'Tic Tac Toe',blurb:'Three in a row, scribbled on a napkin since forever.',rules:'You are X. Get three in a row. The tough house never loses, the friendly house slips up now and then.',fmt:v=>`Wins over the house: ${v}`,run:ticTacToe},
+{id:'barrel-links',room:'arcade',ic:'golf',name:'Barrel Links',blurb:'Six holes of tabletop putting around oak barrels and cellar walls.',rules:'Drag anywhere on the course and pull back like a slingshot. The longer the pull, the harder the putt. Let go to shoot the cork. Sand slows you down and barrels bounce you off. Lowest score over six holes wins.',fmt:v=>`Best round: ${v>0?'+'+v:v===0?'Even':v}`,run:golf},
+{id:'blind-tasting',room:'cellar',ic:'glass',name:'Blind Tasting',blurb:'The clues come one at a time, like a real somm exam. Name the grape.',rules:'Each glass starts with one clue. Guess early for more points or ask for another clue. Six glasses per flight, five points each.',fmt:v=>`Best flight: ${v} of 30`,run:blindTasting},
+{id:'pairing',room:'cellar',ic:'pair',name:'What Would You Pour?',blurb:'A plate lands in front of you. Pick the wine that makes it sing.',rules:'Eight plates per round. Pick the pour that pairs best, then read why. By the end you will know the handful of rules sommeliers actually use.',fmt:v=>`Best round: ${v} of 8`,run:pairing},
+{id:'somm-quiz',room:'cellar',ic:'quiz',name:'Somm School',blurb:'Ten questions on grapes, regions and the stuff on the label.',rules:'Ten questions per round, each with a short explanation after you answer. Score well enough and you earn your pin.',fmt:v=>`Best: ${v} of 10`,run:sommQuiz},
+{id:'grape-memory',room:'cellar',ic:'memory',name:'Grape Match',blurb:'Flip cards to match each grape with the place it calls home.',rules:'Flip two cards at a time. Match a grape with its home region to keep them face up. Fewer flips is better.',fmt:v=>`Best: ${v} flips`,run:grapeMemory}];
+const low={'tee-game':1,'shut-the-box':1,'barrel-links':1,'grape-memory':1};
+
+function renderShelf(){$('#shelf').innerHTML=ROOMS.map(([k,t,d])=>`<div class="room" id="${k}"><h2>${t}</h2><p>${d}</p><div class="shelf">${G.filter(g=>g.room===k).map(g=>{const b=store.get(g.id);return `<button class="gcard" data-g="${g.id}"><span class="ic">${IC[g.ic]}</span><span><h3>${g.name}</h3><p>${g.blurb}</p><small>${b!=null?g.fmt(b):'Tap to play'}</small></span></button>`}).join('')}</div></div>`).join('');
+ document.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{location.hash=b.dataset.g})}
+function showBest(){if(!current)return;const b=store.get(current.id);$('#stb').textContent=b!=null?current.fmt(b):''}
+function open(id,scroll){const g=G.find(x=>x.id===id);if(cleanup){cleanup();cleanup=null}
+ if(!g){current=null;$('#stage').hidden=true;return}
+ current=g;$('#stage').hidden=false;$('#stt').textContent=g.name;$('#str').textContent=g.rules;showBest();
+ const p=$('#play');p.innerHTML='<div></div>';cleanup=g.run(p.firstChild)||null;
+ if(scroll)$('#stage').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#back').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);open(null);$('#home').scrollIntoView({behavior:'smooth'})};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(G.some(g=>g.id===h))open(h,true)});
+
+/* ---------- Tee game ---------- */
+function teeGame(el){
+ const H=[];for(let r=0;r<5;r++)for(let c=0;c<=r;c++)H.push([r,c]);
+ const idx=(r,c)=>r*(r+1)/2+c,ok=(r,c)=>r>=0&&r<5&&c>=0&&c<=r;
+ const J=[];H.forEach(([r,c])=>[[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,-1]].forEach(([dr,dc])=>{if(ok(r+2*dr,c+2*dc))J.push([idx(r,c),idx(r+dr,c+dc),idx(r+2*dr,c+2*dc)])}));
+ const cols=['#c0392b','#e0b450','#2e6fa8','#f3efe6','#3d8b5a'];
+ let peg,sel,hist,done,empty0=0;
+ const xy=i=>{const[r,c]=H[i];return[200+(c-r/2)*72,78+r*62]};
+ const moves=()=>J.filter(([a,b,c])=>peg[a]&&peg[b]&&!peg[c]);
+ function reset(rand){empty0=rand?Math.floor(Math.random()*15):0;peg=H.map((_,i)=>i!==empty0);sel=null;hist=[];done=false;draw()}
+ function tap(i){const m=moves();const j=sel!==null&&m.find(([a,,c])=>a===sel&&c===i);
+  if(j){hist.push(peg.slice());peg[j[0]]=peg[j[1]]=false;peg[j[2]]=true;sel=null;play('peg')}
+  else if(peg[i]&&m.some(([a])=>a===i)){sel=sel===i?null:i;play('tap')}else sel=null;
+  if(!moves().length&&!done){done=true;const n=peg.filter(Boolean).length;best('tee-game',n,true);setTimeout(()=>play(n<3?'win':'lose'),350)}draw()}
+ function draw(){const left=peg.filter(Boolean).length,m=moves();
+  let s=`<svg viewBox="0 0 400 380" class="tee" role="img" aria-label="Triangle peg board with ${left} tees"><defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8945f"/><stop offset="1" stop-color="#8a5a35"/></linearGradient></defs><polygon points="200,6 394,366 6,366" fill="url(#wd)" stroke="#3a2213" stroke-width="7" stroke-linejoin="round"/><polygon points="200,34 366,346 34,346" fill="none" stroke="rgba(58,34,19,.35)" stroke-width="2"/>`;
+  H.forEach((_,i)=>{const[x,y]=xy(i),t=sel!==null&&m.some(([a,,c])=>a===sel&&c===i);
+   s+=`<g data-i="${i}" class="h"><circle cx="${x}" cy="${y}" r="28" fill="transparent"/><circle cx="${x}" cy="${y}" r="9" fill="#2a170c"/>${t?`<circle cx="${x}" cy="${y}" r="18" fill="rgba(224,180,80,.25)" stroke="#e0b450" stroke-width="3" stroke-dasharray="5 4"/>`:''}${peg[i]?`<ellipse cx="${x+4}" cy="${y+6}" rx="15" ry="6" fill="rgba(0,0,0,.3)"/><circle cx="${x}" cy="${y-6}" r="15" fill="${cols[i%5]}" stroke="${sel===i?'#fff':'rgba(0,0,0,.35)'}" stroke-width="${sel===i?4:2}"/><circle cx="${x-5}" cy="${y-11}" r="4" fill="rgba(255,255,255,.55)"/>`:''}</g>`});
+  s+='</svg>';
+  const rank=left===1?'Genius. Pour yourself something nice.':left===2?'Pretty sharp. Nearly sommelier material.':left===3?'Solidly average, like a grocery store Pinot.':'Keep at it. The house white believes in you.';
+  el.innerHTML=`<div class="duo"><div>${s}</div><div class="side"><p class="big">${left} <small>tees left</small></p><p>${m.length?(sel===null?'Tap a tee to pick it up.':'Now tap a glowing hole.'):'<strong>No jumps left.</strong> '+rank}</p><div class="row"><button class="btn" id="tr">New board</button><button class="btn alt" id="tz">Random start</button><button class="btn alt" id="tu" ${hist.length?'':'disabled'}>Undo</button></div><p class="note">The triangle peg game goes back to the court of Louis XIV, and it has been sitting on American restaurant tables with golf tees in it since the 1960s.</p></div></div>`;
+  el.querySelectorAll('g.h').forEach(g=>g.onclick=()=>tap(+g.dataset.i));
+  el.querySelector('#tr').onclick=()=>reset(false);el.querySelector('#tz').onclick=()=>reset(true);
+  el.querySelector('#tu').onclick=()=>{peg=hist.pop();sel=null;done=false;draw()}}
+ reset(false)}
+
+/* ---------- Shut the box ---------- */
+function shutBox(el){
+ let open,roll,dice,sel,phase;
+ const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+ const openL=()=>[1,2,3,4,5,6,7,8,9].filter(n=>open[n]);
+ const can=t=>{const L=openL();for(let m=1;m<1<<L.length;m++){let s=0;L.forEach((n,i)=>{if(m>>i&1)s+=n});if(s===t)return true}return false};
+ const oneOk=()=>!open[7]&&!open[8]&&!open[9];
+ const sum=()=>[...sel].reduce((a,b)=>a+b,0);
+ function reset(){open=Array(10).fill(true);open[0]=false;roll=0;dice=[];sel=new Set;phase='roll';draw()}
+ function doRoll(n){dice=Array.from({length:n},()=>1+Math.floor(Math.random()*6));roll=dice.reduce((a,b)=>a+b,0);sel.clear();phase=can(roll)?'pick':'over';play('dice',n);if(phase==='over')setTimeout(()=>play('lose'),650);if(phase==='over')best('shut-the-box',openL().reduce((a,b)=>a+b,0),true);draw()}
+ function shut(){play('tile',sel.size);sel.forEach(n=>open[n]=false);sel.clear();if(!openL().length){phase='over';best('shut-the-box',0,true);setTimeout(()=>play('win'),500)}else phase='roll';draw()}
+ function draw(){const score=openL().reduce((a,b)=>a+b,0);
+  const msg=phase==='roll'?(roll?'Nice. Roll again.':'Roll the dice to start.'):phase==='pick'?`You rolled <b>${roll}</b>. Flip tiles that add up to ${roll}. Selected so far: <b>${sum()}</b>.`:(score===0?'<b>You shut the box.</b> That almost never happens. Drinks are not free, but you should feel great.':`No way to make ${roll}. Final score <b>${score}</b>. Lower is better.`);
+  el.innerHTML=`<div class="tiles">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="tile${open[n]?'':' shut'}${sel.has(n)?' on':''}" data-n="${n}" ${phase==='pick'&&open[n]?'':'disabled'} aria-label="Tile ${n}${open[n]?'':' shut'}">${n}</button>`).join('')}</div>
+  <div class="dice">${dice.map(d=>`<div class="die" aria-label="Die showing ${d}">${Array.from({length:9},(_,i)=>`<i class="${PIPS[d].includes(i)?'on':''}"></i>`).join('')}</div>`).join('')}</div>
+  <p>${msg}</p><div class="row"><button class="btn" id="r2" ${phase==='roll'?'':'disabled'}>Roll two dice</button><button class="btn alt" id="r1" ${phase==='roll'&&oneOk()?'':'disabled'}>Roll one die</button><button class="btn" id="sh" ${phase==='pick'&&sum()===roll?'':'disabled'}>Flip them down</button><button class="btn alt" id="ng">New game</button></div>
+  <p class="note">Tiles still standing: ${score} points.</p>`;
+  el.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;sel.has(n)?sel.delete(n):sel.add(n);play('tap');draw()});
+  el.querySelector('#r2').onclick=()=>doRoll(2);el.querySelector('#r1').onclick=()=>doRoll(1);el.querySelector('#sh').onclick=shut;el.querySelector('#ng').onclick=reset}
+ reset()}
+
+/* ---------- Checkers ---------- */
+function checkers(el){
+ let B,turn,sel,chain,mode='house',last,over,busy,hist;
+ function init(){B=Array.from({length:8},(_,r)=>Array.from({length:8},(_,c)=>(r+c)%2?(r<3?'b':r>4?'r':null):null));turn='r';sel=null;chain=null;last=null;over=null;busy=false;hist=[];draw()}
+ const inb=(r,c)=>r>=0&&r<8&&c>=0&&c<8,side=p=>p&&p.toLowerCase();
+ function pm(b,r,c){const p=b[r][c],col=side(p),D=p===p.toUpperCase()?[-1,1]:col==='r'?[-1]:[1],out=[];
+  for(const dr of D)for(const dc of[-1,1]){const r1=r+dr,c1=c+dc,r2=r+2*dr,c2=c+2*dc;
+   if(inb(r1,c1)&&!b[r1][c1])out.push({f:[r,c],t:[r1,c1]});
+   if(inb(r2,c2)&&b[r1]&&side(b[r1][c1])&&side(b[r1][c1])!==col&&!b[r2][c2])out.push({f:[r,c],t:[r2,c2],j:[r1,c1]})}return out}
+ function all(b,col,ch){let M=[];if(ch)M=pm(b,ch[0],ch[1]).filter(m=>m.j);else for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(side(b[r][c])===col)M.push(...pm(b,r,c));
+  return M.some(m=>m.j)?M.filter(m=>m.j):M}
+ function apply(b,m){const n=b.map(x=>x.slice());let p=n[m.f[0]][m.f[1]];n[m.f[0]][m.f[1]]=null;if(m.j)n[m.j[0]][m.j[1]]=null;
+  let crowned=false;if(p==='r'&&m.t[0]===0){p='R';crowned=true}if(p==='b'&&m.t[0]===7){p='B';crowned=true}n[m.t[0]][m.t[1]]=p;return{b:n,crowned}}
+ function move(m){hist.push({B,turn,last});const a=apply(B,m);B=a.b;last=m;sel=null;play(a.crowned?'crown':m.j?'take':'place');
+  if(m.j&&!a.crowned&&pm(B,m.t[0],m.t[1]).some(x=>x.j)){chain=m.t;sel=m.t}else{chain=null;turn=turn==='r'?'b':'r'}
+  if(!all(B,turn,chain).length){over=turn==='r'?'b':'r';const w=over;setTimeout(()=>play(mode==='house'&&w==='b'?'lose':'win'),350);if(mode==='house'&&over==='r')best('checkers',(store.get('checkers')||0)+1,false)}
+  draw();if(!over&&mode==='house'&&turn==='b'){busy=true;setTimeout(()=>{busy=false;ai()},420)}}
+ function ai(){const M=all(B,'b',chain);if(!M.length)return;let bm=M[0],bs=-1e9;
+  for(const m of M){const a=apply(B,m);let s=Math.random()*.5+(m.j?3:0)+(a.crowned?4:0);
+   const R=all(a.b,'r',null);if(R.some(x=>x.j))s-=3;if(m.f[0]===0&&!m.j)s-=.6;s+=m.t[1]===0||m.t[1]===7?.4:0;if(s>bs){bs=s;bm=m}}move(bm)}
+ function tap(r,c){if(over||busy||(mode==='house'&&turn==='b'))return;const M=all(B,turn,chain);
+  if(sel){const m=M.find(m=>m.f[0]===sel[0]&&m.f[1]===sel[1]&&m.t[0]===r&&m.t[1]===c);if(m)return move(m)}
+  if(chain)return;sel=side(B[r][c])===turn&&M.some(m=>m.f[0]===r&&m.f[1]===c)?[r,c]:null;draw()}
+ function draw(){const M=all(B,turn,chain),T=sel?M.filter(m=>m.f[0]===sel[0]&&m.f[1]===sel[1]).map(m=>m.t.join()):[];
+  const cnt=k=>B.flat().filter(p=>side(p)===k).length;
+  const who=t=>t==='r'?(mode==='house'?'You':'Red'):(mode==='house'?'The house':'Black');
+  const st=over?`<b>${who(over)} win${over==='r'&&mode==='house'?'':'s'}.</b>`:`${who(turn)}${turn==='r'&&mode==='house'?'r':'’s'} move.${M.some(m=>m.j)?' A jump is on the board, so it has to be taken.':''}`;
+  el.innerHTML=`<div class="duo"><div class="board" role="grid" aria-label="Checkers board">${B.map((row,r)=>row.map((p,c)=>`<button class="sq ${(r+c)%2?'d':'l'}${sel&&sel[0]===r&&sel[1]===c?' sel':''}${T.includes(r+','+c)?' t':''}${last&&((last.t[0]===r&&last.t[1]===c)||(last.f[0]===r&&last.f[1]===c))?' last':''}" data-r="${r}" data-c="${c}" aria-label="${p?(side(p)==='r'?'red':'black')+(p===p.toUpperCase()?' king':''):'empty'}">${p?`<span class="ck ${side(p)}">${p===p.toUpperCase()?'&#9813;&#xFE0E;':''}</span>`:''}</button>`).join('')).join('')}</div>
+  <div class="side"><p>${st}</p><p class="big">${cnt('r')} <small>red</small> &nbsp; ${cnt('b')} <small>black</small></p>
+  <div class="row"><button class="btn${mode==='house'?'':' alt'}" id="mh">Play the house</button><button class="btn${mode==='friend'?'':' alt'}" id="mf">Play a friend</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn alt" id="un" ${hist.length&&!busy?'':'disabled'}>Undo</button><button class="btn alt" id="nw">New game</button></div>
+  <p class="note">Checkers on a chessboard has been a tavern game for centuries. The American rules used here make jumps mandatory.</p></div></div>`;
+  el.querySelectorAll('.sq').forEach(b=>b.onclick=()=>tap(+b.dataset.r,+b.dataset.c));
+  el.querySelector('#mh').onclick=()=>{mode='house';init()};el.querySelector('#mf').onclick=()=>{mode='friend';init()};el.querySelector('#nw').onclick=init;
+  el.querySelector('#un').onclick=()=>{do{const h=hist.pop();B=h.B;turn=h.turn;last=h.last}while(mode==='house'&&turn==='b'&&hist.length);chain=null;sel=null;over=null;draw()}}
+ init()}
+
+/* ---------- Chess ---------- */
+function chess(el){
+ const V={P:1,N:3,B:3,R:5,Q:9,K:0},GL={K:'&#9818;',Q:'&#9819;',R:'&#9820;',B:'&#9821;',N:'&#9822;',P:'&#9823;'};
+ let B,st,sel,hist,mode='house',last,busy,counted;
+ const inb=(r,c)=>r>=0&&r<8&&c>=0&&c<8,opp=c=>c==='w'?'b':'w';
+ function init(){const bk='RNBQKBNR';B=Array.from({length:8},()=>Array(8).fill(null));for(let c=0;c<8;c++){B[0][c]='b'+bk[c];B[1][c]='bP';B[6][c]='wP';B[7][c]='w'+bk[c]}st={turn:'w',cr:{wK:1,wQ:1,bK:1,bQ:1},ep:null};sel=null;hist=[];last=null;busy=false;counted=false;draw()}
+ function attacked(b,r,c,by){const pd=by==='w'?1:-1;
+  for(const dc of[-1,1]){const rr=r+pd,cc=c+dc;if(inb(rr,cc)&&b[rr][cc]===by+'P')return true}
+  for(const[dr,dc]of[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){const rr=r+dr,cc=c+dc;if(inb(rr,cc)&&b[rr][cc]===by+'N')return true}
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const rr=r+dr,cc=c+dc;if(inb(rr,cc)&&b[rr][cc]===by+'K')return true}
+  for(const[dr,dc,t]of[[1,0,'RQ'],[-1,0,'RQ'],[0,1,'RQ'],[0,-1,'RQ'],[1,1,'BQ'],[1,-1,'BQ'],[-1,1,'BQ'],[-1,-1,'BQ']]){let rr=r+dr,cc=c+dc;while(inb(rr,cc)){const p=b[rr][cc];if(p){if(p[0]===by&&t.includes(p[1]))return true;break}rr+=dr;cc+=dc}}
+  return false}
+ const king=(b,col)=>{for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]===col+'K')return[r,c];return[0,0]};
+ const inCheck=(b,col)=>{const k=king(b,col);return attacked(b,k[0],k[1],opp(col))};
+ function pseudo(b,s,col){const M=[];
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p||p[0]!==col)continue;const t=p[1],add=(r2,c2,x)=>M.push(Object.assign({f:[r,c],t:[r2,c2]},x||{}));
+   if(t==='P'){const d=col==='w'?-1:1,start=col==='w'?6:1,end=col==='w'?0:7;
+    if(inb(r+d,c)&&!b[r+d][c]){add(r+d,c,{promo:r+d===end});if(r===start&&!b[r+2*d][c])add(r+2*d,c,{dbl:1})}
+    for(const dc of[-1,1]){const r2=r+d,c2=c+dc;if(!inb(r2,c2))continue;const q=b[r2][c2];if(q&&q[0]!==col)add(r2,c2,{promo:r2===end});else if(!q&&s.ep&&s.ep[0]===r2&&s.ep[1]===c2)add(r2,c2,{epc:1})}}
+   else if(t==='N'||t==='K'){const D=t==='N'?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+    for(const[dr,dc]of D){const r2=r+dr,c2=c+dc;if(inb(r2,c2)&&(!b[r2][c2]||b[r2][c2][0]!==col))add(r2,c2)}
+    if(t==='K'){const row=col==='w'?7:0,o=opp(col);if(r===row&&c===4&&!attacked(b,r,4,o)){
+     if(s.cr[col+'K']&&b[row][7]===col+'R'&&!b[row][5]&&!b[row][6]&&!attacked(b,row,5,o)&&!attacked(b,row,6,o))add(row,6,{cas:'K'});
+     if(s.cr[col+'Q']&&b[row][0]===col+'R'&&!b[row][1]&&!b[row][2]&&!b[row][3]&&!attacked(b,row,3,o)&&!attacked(b,row,2,o))add(row,2,{cas:'Q'})}}}
+   else{const R=[[1,0],[-1,0],[0,1],[0,-1]],Bi=[[1,1],[1,-1],[-1,1],[-1,-1]],D=t==='R'?R:t==='B'?Bi:R.concat(Bi);
+    for(const[dr,dc]of D){let r2=r+dr,c2=c+dc;while(inb(r2,c2)){const q=b[r2][c2];if(!q)add(r2,c2);else{if(q[0]!==col)add(r2,c2);break}r2+=dr;c2+=dc}}}}
+  return M}
+ function apply(b,s,m){const n=b.map(x=>x.slice()),[fr,fc]=m.f,[tr,tc]=m.t,p=n[fr][fc],col=p[0],cap=m.epc?n[fr][tc]:n[tr][tc];
+  n[tr][tc]=m.promo?col+'Q':p;n[fr][fc]=null;if(m.epc)n[fr][tc]=null;
+  if(m.cas==='K'){n[tr][5]=n[tr][7];n[tr][7]=null}if(m.cas==='Q'){n[tr][3]=n[tr][0];n[tr][0]=null}
+  const cr=Object.assign({},s.cr);if(p[1]==='K'){cr[col+'K']=0;cr[col+'Q']=0}
+  const touch=(r,c)=>{if(r===7&&c===0)cr.wQ=0;if(r===7&&c===7)cr.wK=0;if(r===0&&c===0)cr.bQ=0;if(r===0&&c===7)cr.bK=0};touch(fr,fc);touch(tr,tc);
+  return{b:n,s:{turn:opp(s.turn),cr,ep:m.dbl?[(fr+tr)/2,fc]:null},cap}}
+ const legal=(b,s)=>pseudo(b,s,s.turn).filter(m=>!inCheck(apply(b,s,m).b,s.turn));
+ function ai(){const L=legal(B,st);if(!L.length)return;let bm=L[0],bs=-1e9;
+  for(const m of L){const a=apply(B,st,m);let sc=(a.cap?V[a.cap[1]]:0)+(m.promo?8:0)+Math.random()*.45;
+   const R=legal(a.b,a.s);if(!R.length)sc+=inCheck(a.b,a.s.turn)?1000:-30;else{let w=0;for(const x of R){const q=a.b[x.t[0]][x.t[1]];const v=q?V[q[1]]:x.epc?1:0;if(v>w)w=v}sc-=w*.9}
+   if(B[m.f[0]][m.f[1]][1]==='P'&&m.f[0]===1&&(m.f[1]===3||m.f[1]===4))sc+=.3;
+   if(sc>bs){bs=sc;bm=m}}move(bm)}
+ function move(m){hist.push({B,st,last});const a=apply(B,st,m);B=a.b;st=a.s;last=m;sel=null;draw();play(a.cap?'take':'place');{const ck=inCheck(B,st.turn),no=!legal(B,st).length;if(no)setTimeout(()=>play(!ck||(mode==='house'&&st.turn==='w')?'lose':'win'),350);else if(ck)setTimeout(()=>play('check'),140)}
+  if(mode==='house'&&st.turn==='b'&&legal(B,st).length){busy=true;draw();setTimeout(()=>{busy=false;ai()},380)}}
+ function tap(r,c){if(busy||(mode==='house'&&st.turn==='b'))return;const L=legal(B,st);if(!L.length)return;
+  if(sel){const m=L.find(m=>m.f[0]===sel[0]&&m.f[1]===sel[1]&&m.t[0]===r&&m.t[1]===c);if(m)return move(m)}
+  const p=B[r][c];sel=p&&p[0]===st.turn?[r,c]:null;draw()}
+ function draw(){const L=legal(B,st),chk=inCheck(B,st.turn),k=king(B,st.turn),T=sel?L.filter(m=>m.f[0]===sel[0]&&m.f[1]===sel[1]).map(m=>m.t.join()):[];
+  const name=c=>mode==='house'?(c==='w'?'You':'The house'):(c==='w'?'White':'Black');let msg;
+  if(!L.length){if(chk){msg=`<b>Checkmate.</b> ${name(opp(st.turn))} win${mode==='house'&&st.turn==='b'?'':'s'}.`;if(mode==='house'&&st.turn==='b'&&!counted){counted=true;best('chess',(store.get('chess')||0)+1,false)}}else msg='<b>Stalemate.</b> Call it a draw and order another glass.'}
+  else msg=(busy?'The house is thinking.':mode==='house'?(st.turn==='w'?'Your move.':'The house is up.'):`${name(st.turn)} to move.`)+(chk?' <b>Check.</b>':'');
+  el.innerHTML=`<div class="duo"><div class="board" aria-label="Chess board">${B.map((row,r)=>row.map((p,c)=>`<button class="sq ${(r+c)%2?'d':'l'}${sel&&sel[0]===r&&sel[1]===c?' sel':''}${T.includes(r+','+c)?' t':''}${last&&((last.t[0]===r&&last.t[1]===c)||(last.f[0]===r&&last.f[1]===c))?' last':''}${chk&&k[0]===r&&k[1]===c?' chk':''}" data-r="${r}" data-c="${c}" aria-label="${'abcdefgh'[c]}${8-r}${p?' '+(p[0]==='w'?'white ':'black ')+{K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn'}[p[1]]:''}">${p?`<span class="${p[0]==='w'?'pw':'pb'}">${GL[p[1]]}&#xFE0E;</span>`:''}</button>`).join('')).join('')}</div>
+  <div class="side"><p>${msg}</p><div class="row"><button class="btn${mode==='house'?'':' alt'}" id="mh">Play the house</button><button class="btn${mode==='friend'?'':' alt'}" id="mf">Play a friend</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn alt" id="un" ${hist.length&&!busy?'':'disabled'}>Undo</button><button class="btn alt" id="nw">New game</button></div>
+  <p class="note">The house plays a casual game: it grabs material and avoids obvious blunders, but it does not plan far ahead. Good for a glass, not for a tournament.</p></div></div>`;
+  el.querySelectorAll('.sq').forEach(b=>b.onclick=()=>tap(+b.dataset.r,+b.dataset.c));
+  el.querySelector('#mh').onclick=()=>{mode='house';init()};el.querySelector('#mf').onclick=()=>{mode='friend';init()};el.querySelector('#nw').onclick=init;
+  el.querySelector('#un').onclick=()=>{do{const h=hist.pop();B=h.B;st=h.st;last=h.last}while(mode==='house'&&st.turn==='b'&&hist.length);sel=null;counted=false;draw()}}
+ init()}
+
+/* ---------- Mancala ---------- */
+function mancala(el){
+ let P,turn,mode='house',over,busy,msg;
+ function init(){P=[4,4,4,4,4,4,0,4,4,4,4,4,4,0];turn=0;over=false;busy=false;msg='Your turn. Pick a pit on the bottom row.';draw()}
+ const own=(t,i)=>t===0?i>=0&&i<=5:i>=7&&i<=12,storeOf=t=>t===0?6:13;
+ function sow(p,t,i){p=p.slice();let n=p[i];p[i]=0;let k=i;while(n){k=(k+1)%14;if(k===storeOf(1-t))continue;p[k]++;n--}
+  let again=k===storeOf(t),cap=0;if(!again&&own(t,k)&&p[k]===1&&p[12-k]>0){cap=p[12-k]+1;p[storeOf(t)]+=cap;p[k]=0;p[12-k]=0}
+  const a=p.slice(0,6).reduce((x,y)=>x+y,0),b=p.slice(7,13).reduce((x,y)=>x+y,0);let end=false;
+  if(!a||!b){p[6]+=a;p[13]+=b;for(let j=0;j<14;j++)if(j!==6&&j!==13)p[j]=0;end=true}return{p,again,cap,end}}
+ function go(i){play('stones',P[i]);const r=sow(P,turn,i);if(r.cap)setTimeout(()=>play('take'),500);else if(r.again&&!r.end)setTimeout(()=>play('right'),450);if(r.end)setTimeout(()=>play(mode==='house'&&r.p[13]>r.p[6]?'lose':'win'),700);P=r.p;const who=mode==='house'?(turn===0?'You':'The house'):(turn===0?'Bottom':'Top');
+  msg=r.cap?`${who} captured ${r.cap} stones.`:r.again?`${who} landed in the store and go${turn===0&&mode==='house'?'':'es'} again.`:'';
+  if(r.end){over=true;if(mode==='house')best('mancala',P[6],false)}else if(!r.again)turn=1-turn;
+  draw();if(!over&&mode==='house'&&turn===1){busy=true;setTimeout(()=>{busy=false;ai()},650)}}
+ function ai(){let bi=-1,bs=-1e9;for(let i=7;i<=12;i++){if(!P[i])continue;const r=sow(P,1,i);let s=r.p[13]-P[13]+(r.again?2.5:0)+Math.random()*.3;
+  let threat=0;for(let j=0;j<=5;j++)if(r.p[j]){const q=sow(r.p,0,j);threat=Math.max(threat,q.p[6]-r.p[6])}s-=threat*.7;if(s>bs){bs=s;bi=i}}if(bi>=0)go(bi)}
+ function draw(){const tag=mode==='house'?['You','House']:['Bottom','Top'];
+  const status=over?(P[6]===P[13]?'<b>A tie.</b> Split the check.':`<b>${P[6]>P[13]?tag[0]:tag[1]} win${P[6]>P[13]&&mode==='house'?'':'s'}</b>, ${Math.max(P[6],P[13])} to ${Math.min(P[6],P[13])}.`):(busy?'The house is counting stones.':mode==='house'?(turn===0?'Your turn.':'The house is up.'):`${tag[turn]} to play.`);
+  const pit=i=>`<button class="pit${!over&&!busy&&own(turn,i)&&P[i]&&!(mode==='house'&&turn===1)?' go':''}" data-i="${i}" ${!over&&!busy&&own(turn,i)&&P[i]&&!(mode==='house'&&turn===1)?'':'disabled'} aria-label="Pit with ${P[i]} stones">${P[i]}</button>`;
+  el.innerHTML=`<div class="mbox"><div class="store" aria-label="${tag[1]} store">${P[13]}</div><div class="mpits"><div class="mrow">${[12,11,10,9,8,7].map(pit).join('')}</div><div class="mrow">${[0,1,2,3,4,5].map(pit).join('')}</div></div><div class="store" aria-label="${tag[0]} store">${P[6]}</div></div>
+  <div class="row" style="justify-content:space-between;margin-top:14px"><p style="margin:0">${status} ${msg&&!over?msg:''}</p><div class="row"><button class="btn${mode==='house'?'':' alt'}" id="mh">Play the house</button><button class="btn${mode==='friend'?'':' alt'}" id="mf">Play a friend</button><button class="btn alt" id="nw">New game</button></div></div>
+  <p class="note">Your pits are the bottom row and your store is on the right. Mancala games like this one are among the oldest board games still played anywhere.</p>`;
+  el.querySelectorAll('.pit').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  el.querySelector('#mh').onclick=()=>{mode='house';init()};el.querySelector('#mf').onclick=()=>{mode='friend';init();msg='Bottom row goes first.';draw()};el.querySelector('#nw').onclick=()=>{const m=mode;init();mode=m;draw()}}
+ init()}
+
+/* ---------- Tic tac toe ---------- */
+function ticTacToe(el){
+ const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ let b,turn,mode='friendly',busy,done,tally={x:0,o:0,d:0};
+ const win=s=>{for(const l of W)if(s[l[0]]&&s[l[0]]===s[l[1]]&&s[l[0]]===s[l[2]])return l;return null};
+ function mm(s,p){const w=win(s);if(w)return s[w[0]]==='O'?10:-10;if(s.every(Boolean))return 0;let bs=p==='O'?-99:99;
+  for(let i=0;i<9;i++)if(!s[i]){s[i]=p;const v=mm(s,p==='O'?'X':'O');s[i]=null;bs=p==='O'?Math.max(bs,v):Math.min(bs,v)}return bs}
+ function init(){b=Array(9).fill(null);turn='X';busy=false;done=false;draw()}
+ function put(i){play('chalk');b[i]=turn;turn=turn==='X'?'O':'X';const w=win(b);
+  if(w||b.every(Boolean)){done=true;const r=w?b[w[0]]:null;setTimeout(()=>play(!r?'check':r==='O'&&mode!=='friend'?'lose':'win'),250);if(!r)tally.d++;else if(r==='X'){tally.x++;if(mode!=='friend')best('tic-tac-toe',(store.get('tic-tac-toe')||0)+1,false)}else tally.o++}
+  draw();if(!done&&mode!=='friend'&&turn==='O'){busy=true;setTimeout(()=>{busy=false;ai()},350)}}
+ function ai(){const open=b.map((v,i)=>v?null:i).filter(i=>i!==null);let mv;
+  if(mode==='friendly'&&Math.random()<.35)mv=open[Math.floor(Math.random()*open.length)];
+  else{let bs=-99;for(const i of shuffle(open)){b[i]='O';const v=mm(b,'X');b[i]=null;if(v>bs){bs=v;mv=i}}}put(mv)}
+ function draw(){const w=win(b);const msg=done?(w?(b[w[0]]==='X'?(mode==='friend'?'<b>X wins.</b>':'<b>You win.</b> Nicely done.'):(mode==='friend'?'<b>O wins.</b>':'<b>The house wins this one.</b>')):'<b>A draw.</b> Like most games of tic tac toe.'):(mode==='friend'?`${turn} to play.`:busy?'The house is thinking.':'Your move, X.');
+  el.innerHTML=`<div class="duo"><div class="ttt">${b.map((v,i)=>`<button data-i="${i}" class="${v==='O'?'o':''}${w&&w.includes(i)?' win':''}" ${v||done||busy?'disabled':''} aria-label="Square ${i+1} ${v||'empty'}">${v||''}</button>`).join('')}</div>
+  <div class="side"><p>${msg}</p><p class="big">${tally.x}<small> X</small> &nbsp;${tally.o}<small> O</small> &nbsp;${tally.d}<small> draws</small></p>
+  <div class="row"><button class="btn${mode==='friendly'?'':' alt'}" id="m1">Friendly house</button><button class="btn${mode==='tough'?'':' alt'}" id="m2">Tough house</button><button class="btn${mode==='friend'?'':' alt'}" id="m3">Play a friend</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="nw">Next game</button></div><p class="note">The tough house plays perfectly, so the best you can get against it is a draw. That is just math.</p></div></div>`;
+  el.querySelectorAll('.ttt button').forEach(x=>x.onclick=()=>put(+x.dataset.i));
+  const sm=m=>()=>{mode=m;tally={x:0,o:0,d:0};init()};el.querySelector('#m1').onclick=sm('friendly');el.querySelector('#m2').onclick=sm('tough');el.querySelector('#m3').onclick=sm('friend');el.querySelector('#nw').onclick=init}
+ init()}
+
+/* ---------- Barrel Links ---------- */
+function golf(el){
+ const W=640,H=400,R=7;
+ const HOLES=[
+  {name:'The Pour',par:2,ball:[90,200],cup:[550,200],walls:[],barrels:[[320,200,30]],sand:[]},
+  {name:'Two Walls',par:3,ball:[80,330],cup:[560,70],walls:[[250,0,24,260],[400,140,24,260]],barrels:[],sand:[[480,250,120,90]]},
+  {name:'Barrel Alley',par:3,ball:[80,80],cup:[560,320],walls:[],barrels:[[250,150,26],[330,250,26],[420,160,26],[480,280,22],[180,300,20]],sand:[]},
+  {name:'Through the Bung',par:3,ball:[320,350],cup:[320,60],walls:[[100,200,180,20],[360,200,180,20]],barrels:[[320,130,18]],sand:[[150,40,110,60],[380,40,110,60]]},
+  {name:'The Decanter',par:3,ball:[70,200],cup:[580,200],walls:[[180,60,20,280],[440,60,20,280]],barrels:[[310,200,40]],sand:[[230,20,160,40],[230,340,160,40]]},
+  {name:'Cellar Run',par:4,ball:[70,340],cup:[570,340],walls:[[160,120,20,280],[300,0,20,280],[440,120,20,280]],barrels:[[230,60,16],[370,340,16],[510,60,16]],sand:[]}];
+ const EDGE=[[-100,-100,W+200,108],[-100,H-8,W+200,108],[-100,0,108,H],[W-8,0,108,H]];
+ el.innerHTML=`<div class="golfwrap"><canvas id="gc" aria-label="Mini golf course. Drag and release to putt."></canvas></div><div class="row" style="justify-content:space-between"><p id="gs" class="gs"></p><button class="btn alt" id="gr">Restart round</button></div><div id="card"></div>`;
+ const cv=el.querySelector('#gc'),x=cv.getContext('2d'),gs=el.querySelector('#gs'),card=el.querySelector('#card');
+ let h,o,ball,v,strokes,cards,aim=null,state,raf,msg='',msgT=0;
+ const ro=new ResizeObserver(()=>{const d=window.devicePixelRatio||1;cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientWidth*d*H/W)});ro.observe(cv);
+ const parTot=()=>HOLES.slice(0,cards.length).reduce((a,b)=>a+b.par,0),tot=()=>cards.reduce((a,b)=>a+b,0);
+ function load(i){h=i;o=HOLES[i];ball={x:o.ball[0],y:o.ball[1]};v={x:0,y:0};strokes=0;state='ready';hud()}
+ function reset(){cards=[];card.innerHTML='';load(0)}
+ function hud(){const d=tot()-parTot();gs.textContent=state==='done'?`Round over: ${tot()} strokes, ${d>0?'+'+d:d===0?'even par':d} on a par 18.`:`Hole ${h+1} of 6, ${o.name}. Par ${o.par}. Strokes this hole: ${strokes}. Round: ${cards.length?(d>0?'+'+d:d===0?'E':d):'E'}.`}
+ const loc=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}};
+ cv.onpointerdown=e=>{if(state!=='ready')return;const p=loc(e);aim={sx:p.x,sy:p.y,x:p.x,y:p.y};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+ cv.onpointermove=e=>{if(!aim)return;const p=loc(e);aim.x=p.x;aim.y=p.y};
+ cv.onpointerup=()=>{if(!aim)return;const dx=aim.sx-aim.x,dy=aim.sy-aim.y,l=Math.hypot(dx,dy);aim=null;if(l<8)return;const s=Math.min(l*.075,13);v={x:dx/l*s,y:dy/l*s};strokes++;state='rolling';play('putt',s/13);hud()};
+ cv.onpointercancel=()=>{aim=null};
+ function rect(r){const[rx,ry,rw,rh]=r,cx=Math.max(rx,Math.min(ball.x,rx+rw)),cy=Math.max(ry,Math.min(ball.y,ry+rh)),dx=ball.x-cx,dy=ball.y-cy,d=Math.hypot(dx,dy);
+  if(d<R){let nx=0,ny=-1;if(d>0){nx=dx/d;ny=dy/d}else{const l=ball.x-rx,rr=rx+rw-ball.x,t=ball.y-ry,bb=ry+rh-ball.y,m=Math.min(l,rr,t,bb);if(m===l){nx=-1;ny=0}else if(m===rr){nx=1;ny=0}else if(m===t){nx=0;ny=-1}else{nx=0;ny=1}}
+   ball.x=cx+nx*R;ball.y=cy+ny*R;if(d===0){ball.x=nx<0?rx-R:nx>0?rx+rw+R:ball.x;ball.y=ny<0?ry-R:ny>0?ry+rh+R:ball.y}
+   const dot=v.x*nx+v.y*ny;if(dot<0){if(dot<-.4)play('bounce',-dot);v.x-=2*dot*nx;v.y-=2*dot*ny;v.x*=.8;v.y*=.8}}}
+ function circ([bx,by,br]){const dx=ball.x-bx,dy=ball.y-by,d=Math.hypot(dx,dy);if(d<br+R&&d>0){const nx=dx/d,ny=dy/d;ball.x=bx+nx*(br+R);ball.y=by+ny*(br+R);const dot=v.x*nx+v.y*ny;if(dot<0){if(dot<-.4)play('bounce',-dot);v.x-=2*dot*nx;v.y-=2*dot*ny;v.x*=.85;v.y*=.85}}}
+ function step(){const walls=EDGE.concat(o.walls);for(let k=0;k<5;k++){ball.x+=v.x/5;ball.y+=v.y/5;walls.forEach(rect);o.barrels.forEach(circ)}
+  const sand=o.sand.some(([a,b,c,d])=>ball.x>a&&ball.x<a+c&&ball.y>b&&ball.y<b+d),f=sand?.9:.982;v.x*=f;v.y*=f;
+  const sp=Math.hypot(v.x,v.y),dc=Math.hypot(ball.x-o.cup[0],ball.y-o.cup[1]);
+  if(dc<10&&sp<5.5)return sunk();if(dc<16&&sp<7){v.x+=(o.cup[0]-ball.x)*.025;v.y+=(o.cup[1]-ball.y)*.025}
+  if(sp<.07){v.x=v.y=0;if(strokes>=o.par+5){msg='Picked up';msgT=80;return finishHole()}state='ready';hud()}}
+ function sunk(){play('cup');if(strokes<=o.par)setTimeout(()=>play('right'),260);ball.x=o.cup[0];ball.y=o.cup[1];v={x:0,y:0};const d=strokes-o.par;msg=strokes===1?'Hole in one':d<=-2?'Eagle':d===-1?'Birdie':d===0?'Par':d===1?'Bogey':d===2?'Double bogey':`+${d}`;msgT=90;finishHole()}
+ function finishHole(){state='sunk';cards.push(strokes);hud();setTimeout(()=>{if(h<5)load(h+1);else{state='done';const d=tot()-parTot();best('barrel-links',d,true);play(d<=0?'win':'clink');hud();
+  card.innerHTML=`<table class="sc"><tr><th>Hole</th>${HOLES.map((_,i)=>`<th>${i+1}</th>`).join('')}<th>Total</th></tr><tr><td>Par</td>${HOLES.map(q=>`<td>${q.par}</td>`).join('')}<td>18</td></tr><tr><td>You</td>${cards.map(c=>`<td>${c}</td>`).join('')}<td><b>${tot()}</b></td></tr></table>`}},1300)}
+ function rr(a,b,c,d,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+c,b,a+c,b+d,r);x.arcTo(a+c,b+d,a,b+d,r);x.arcTo(a,b+d,a,b,r);x.arcTo(a,b,a+c,b,r);x.closePath()}
+ function draw(){if(!cv.width)return;x.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+  x.fillStyle='#4b2e1a';x.fillRect(0,0,W,H);x.fillStyle='#3f8a4c';rr(8,8,W-16,H-16,18);x.fill();
+  x.save();rr(8,8,W-16,H-16,18);x.clip();for(let i=0;i<W;i+=48){x.fillStyle='rgba(255,255,255,.04)';x.fillRect(i,0,24,H)}x.restore();
+  o.sand.forEach(([a,b,c,d])=>{x.fillStyle='#dcc38a';rr(a,b,c,d,18);x.fill();x.fillStyle='rgba(120,90,40,.15)';for(let i=0;i<14;i++){x.beginPath();x.arc(a+((i*37)%c),b+((i*23)%d),1.5,0,7);x.fill()}});
+  o.walls.forEach(([a,b,c,d])=>{x.fillStyle='#6b4327';x.fillRect(a,b,c,d);x.fillStyle='#8a5a35';x.fillRect(a+3,b+3,c-6,Math.max(d-6,0));x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;for(let yy=b+12;yy<b+d;yy+=14){x.beginPath();x.moveTo(a+3,yy);x.lineTo(a+c-3,yy);x.stroke()}});
+  o.barrels.forEach(([bx,by,br])=>{x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.arc(bx+3,by+4,br,0,7);x.fill();x.fillStyle='#2a2a2a';x.beginPath();x.arc(bx,by,br,0,7);x.fill();x.fillStyle='#8a5530';x.beginPath();x.arc(bx,by,br-3,0,7);x.fill();
+   x.strokeStyle='#4b2e1a';x.lineWidth=1.5;for(let k=-2;k<=2;k++){x.beginPath();x.moveTo(bx-(br-4),by+k*br/3.2);x.lineTo(bx+(br-4),by+k*br/3.2);x.stroke()}x.fillStyle='#3a2213';x.beginPath();x.arc(bx+br*.35,by,br*.13,0,7);x.fill()});
+  const[cx,cy]=o.cup;x.fillStyle='#0d0d0d';x.beginPath();x.arc(cx,cy,10,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1.5;x.stroke();
+  if(state!=='sunk'){x.strokeStyle='#f3efe6';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx,cy-46);x.stroke();x.fillStyle='#7a2438';x.beginPath();x.moveTo(cx,cy-46);x.lineTo(cx+22,cy-39);x.lineTo(cx,cy-32);x.fill()}
+  if(aim){const dx=aim.sx-aim.x,dy=aim.sy-aim.y,l=Math.hypot(dx,dy),p=Math.min(l*.075,13)/13;if(l>4){x.setLineDash([5,6]);x.strokeStyle='#e0b450';x.lineWidth=3;x.beginPath();x.moveTo(ball.x,ball.y);x.lineTo(ball.x+dx/l*(30+p*130),ball.y+dy/l*(30+p*130));x.stroke();x.setLineDash([]);
+   x.fillStyle='rgba(0,0,0,.45)';rr(W/2-80,H-30,160,12,6);x.fill();x.fillStyle=p>.85?'#c0392b':'#e0b450';rr(W/2-80,H-30,160*p,12,6);x.fill()}}
+  if(state!=='sunk'){x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.arc(ball.x+2,ball.y+3,R,0,7);x.fill();x.fillStyle='#c9a06a';x.beginPath();x.arc(ball.x,ball.y,R,0,7);x.fill();x.strokeStyle='#8b6a3e';x.lineWidth=1.5;x.stroke();x.fillStyle='#8b6a3e';x.fillRect(ball.x-2,ball.y-1,1.5,1.5);x.fillRect(ball.x+1.5,ball.y+1.5,1.5,1.5)}
+  x.fillStyle='rgba(20,8,10,.6)';rr(16,16,190,30,8);x.fill();x.fillStyle='#f8ece4';x.font='700 14px Karla,sans-serif';x.fillText(`Hole ${h+1}  ·  Par ${o.par}`,28,36);
+  if(state==='ready'&&!aim&&strokes===0&&h===0){x.fillStyle='rgba(255,255,255,.85)';x.font='600 15px Karla,sans-serif';x.textAlign='center';x.fillText('Drag back anywhere and let go to putt',W/2,H-24);x.textAlign='left'}
+  if(msgT>0){msgT--;x.fillStyle='rgba(20,8,10,.7)';rr(W/2-130,H/2-36,260,64,14);x.fill();x.fillStyle='#e0b450';x.font='800 30px Fraunces,Georgia,serif';x.textAlign='center';x.fillText(msg,W/2,H/2+8);x.textAlign='left'}}
+ function loop(){if(state==='rolling')step();draw();raf=requestAnimationFrame(loop)}
+ el.querySelector('#gr').onclick=reset;reset();loop();
+ return()=>{cancelAnimationFrame(raf);ro.disconnect()}}
+
+/* ---------- Quiz runner (pairing + somm school) ---------- */
+function runner(el,{id,items,n,prompt,ranks}){
+ let set,i,score,answered;
+ function start(){set=pick(items,n).map(q=>Object.assign({},q,{opts:shuffle(q.o)}));i=0;score=0;answered=null;draw()}
+ function draw(){if(i>=set.length){const r=ranks.find(([m])=>score>=m)[1];best(id,score,false);play(score*2>=set.length?'win':'lose');
+   el.innerHTML=`<div class="qcard"><p class="qmeta"><span>Round complete</span></p><p class="qp">${score} of ${set.length}. ${r}</p><button class="btn" id="ag">Play another round</button></div>`;el.querySelector('#ag').onclick=start;return}
+  const q=set[i];el.innerHTML=`<div class="qcard"><div class="qmeta"><span>${i+1} of ${set.length}</span><span>Score ${score}</span></div>${prompt(q)}<div class="opts">${q.opts.map((o,k)=>`<button class="opt${answered!==null?(o===q.a?' right':k===answered?' wrong':''):''}" data-k="${k}" ${answered!==null?'disabled':''}>${o}</button>`).join('')}</div>
+  ${answered!==null?`<div class="expl"><b>${q.opts[answered]===q.a?'Right.':'Not quite. It is '+q.a+'.'}</b> ${q.why}${q.rule?`<br><span class="note">House rule: ${q.rule}</span>`:''}</div><div class="row" style="margin-top:14px"><button class="btn" id="nx">${i+1<set.length?'Next':'See score'}</button></div>`:''}</div>`;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{answered=+b.dataset.k;const ok=q.opts[answered]===q.a;if(ok)score++;play(ok?'right':'wrong');draw()});
+  const nx=el.querySelector('#nx');if(nx)nx.onclick=()=>{i++;answered=null;draw();el.scrollIntoView({block:'nearest'})}}
+ start()}
+
+const PAIRS=[
+ {d:'Tangy goat cheese with honey',a:'Sauvignon Blanc',o:['Sauvignon Blanc','Cabernet Sauvignon','Ruby Port'],why:'The zippy acidity in Sauvignon Blanc matches the tang of fresh goat cheese instead of fighting it. Sancerre and goat cheese both come from the Loire Valley, and people have been eating them together there for a long time.',rule:'match acid with acid.'},
+ {d:'A wedge of creamy brie',a:'Champagne',o:['Champagne','Shiraz','Malbec'],why:'Bubbles and bright acidity scrub the richness off your palate so every bite of a creamy cheese tastes like the first one. Big tannic reds tend to taste metallic with soft rind cheeses.',rule:'bubbles cut through fat.'},
+ {d:'Blue cheese and walnuts',a:'Port',o:['Port','Pinot Grigio','Provence rosé'],why:'Sweet and salty is one of the great pairings. A rich, sweet fortified wine like Port stands up to the funk and salt of blue cheese, which would bulldoze a light white.',rule:'salty food loves a little sweetness.'},
+ {d:'Salami and cured meats',a:'Chianti (Sangiovese)',o:['Chianti (Sangiovese)','Moscato','Oaked Chardonnay'],why:'Sangiovese has high acidity and savory, herbal cherry flavors that cut right through the fat and salt of cured meat. It is basically built for a charcuterie board.',rule:'acid cuts fat.'},
+ {d:'Prosciutto wrapped melon',a:'Prosecco',o:['Prosecco','Barolo','Zinfandel'],why:'Light, fruity bubbles echo the sweet melon and refresh after the salty ham. A heavy red would flatten something this delicate.',rule:'match the weight of the wine to the weight of the food.'},
+ {d:'Wild mushroom flatbread',a:'Pinot Noir',o:['Pinot Noir','Sauvignon Blanc','Prosecco'],why:'Pinot Noir often has earthy, forest floor notes that sit right on top of mushrooms, and its low tannin will not overpower the dish.',rule:'echo the flavors you already taste.'},
+ {d:'Spicy hot honey chicken',a:'Off dry Riesling',o:['Off dry Riesling','Cabernet Sauvignon','Amarone'],why:'A touch of sweetness tames the heat, and Riesling is usually lower in alcohol. High alcohol and big tannins make spicy food feel hotter.',rule:'spice wants sugar and low alcohol.'},
+ {d:'Grilled ribeye',a:'Cabernet Sauvignon',o:['Cabernet Sauvignon','Pinot Grigio','Riesling'],why:'Tannin binds with the protein and fat in red meat, which softens the wine and makes the steak taste juicier. That is why steakhouses pour so much Cab.',rule:'tannin loves protein and fat.'},
+ {d:'Dark chocolate truffles',a:'Ruby Port',o:['Ruby Port','Sauvignon Blanc','Brut Champagne'],why:'Dessert should never be sweeter than the wine. Dry wines taste thin and sour next to chocolate, while a sweet, dark fruited Port holds its own.',rule:'the wine should be at least as sweet as the dessert.'},
+ {d:'Fried chicken or a bowl of chips',a:'Champagne',o:['Champagne','Merlot','Port'],why:'High acid and bubbles are the classic answer to anything fried and salty. Plenty of sommeliers will tell you Champagne and fried chicken is their favorite pairing.',rule:'bubbles cut through fat.'},
+ {d:'Grilled salmon',a:'Pinot Noir',o:['Pinot Noir','Cabernet Sauvignon','Port'],why:'Salmon is rich enough for a red, as long as that red is light and low in tannin. Pinot Noir is the classic fish friendly red.',rule:'match the weight of the wine to the weight of the food.'},
+ {d:'Oysters on the half shell',a:'Muscadet',o:['Muscadet','Zinfandel','Malbec'],why:'Crisp, lean, slightly salty whites like Muscadet or Chablis taste like a squeeze of lemon over the oyster. Big reds clash with briny shellfish.',rule:'seafood likes crisp whites.'},
+ {d:'Hummus, olives and a pita board',a:'Dry rosé',o:['Dry rosé','Ruby Port','Barolo'],why:'Dry rosé has enough acidity for the lemon and garlic in a dip and enough fruit for the olives, and it is light enough to keep the snack feeling like a snack.',rule:'when in doubt with a spread, pour rosé.'},
+ {d:'Smoky barbecue brisket',a:'Zinfandel',o:['Zinfandel','Pinot Grigio','Muscadet'],why:'Ripe, jammy Zinfandel has the body and fruit to stand up to smoke and sweet barbecue sauce.',rule:'big flavors need big wines.'},
+ {d:'Aged Manchego',a:'Rioja (Tempranillo)',o:['Rioja (Tempranillo)','Moscato','Muscadet'],why:'What grows together goes together. Tempranillo and Manchego are both Spanish, and the wine’s leather and dried cherry notes meet the nutty cheese halfway.',rule:'what grows together goes together.'},
+ {d:'Lemon butter shrimp',a:'Oaked Chardonnay',o:['Oaked Chardonnay','Cabernet Sauvignon','Port'],why:'A creamy, buttery Chardonnay mirrors a butter sauce, while its acidity keeps it from feeling heavy.',rule:'echo the flavors you already taste.'}];
+function pairing(el){runner(el,{id:'pairing',items:PAIRS,n:8,prompt:q=>`<p class="note" style="margin:10px 0 0">A plate lands on the bar</p><p class="qp">${q.d}. What would you pour?</p>`,ranks:[[8,'Flawless. The staff may want you behind the bar.'],[6,'Very strong palate instincts.'],[4,'You are getting it. A tasting would sharpen it fast.'],[0,'No shame. This is exactly why people ask the somm.']]})}
+
+const QS=[
+ {q:'What does terroir mean?',a:'The whole growing environment: soil, climate and slope',o:['The whole growing environment: soil, climate and slope','The type of barrel a wine is aged in','A sweet dessert wine from France','The legs a wine leaves on the glass'],why:'Terroir is the French idea that a place shows up in the glass, from the soil and weather to the angle of the hill.'},
+ {q:'Where do most of the tannins in red wine come from?',a:'Grape skins, seeds and stems',o:['Grape skins, seeds and stems','Added sugar','The cork','Yeast'],why:'Red wine ferments with its skins and seeds, which give it tannin, the drying grip you feel on your gums. Oak barrels add some too.'},
+ {q:'Sparkling wine can only be called Champagne if it comes from',a:'The Champagne region of France',o:['The Champagne region of France','Anywhere in France','Any traditional method producer','Italy'],why:'Champagne is a protected name. Great sparkling wine is made all over the world, but only wine from Champagne gets the label.'},
+ {q:'Prosecco is mostly made from which grape?',a:'Glera',o:['Glera','Chardonnay','Pinot Noir','Riesling'],why:'Prosecco comes from northeast Italy and is made mostly from Glera, usually in steel tanks, which keeps it light and fruity.'},
+ {q:'What does Brut mean on a bottle of bubbly?',a:'Dry',o:['Dry','Sweet','Pink','Aged ten years'],why:'Brut is a dry style. Confusingly, Extra Dry is actually a little sweeter than Brut.'},
+ {q:'Rioja is mostly made from',a:'Tempranillo',o:['Tempranillo','Merlot','Malbec','Grenache Blanc'],why:'Tempranillo is the backbone of Rioja, often aged in oak that adds vanilla and dill notes.'},
+ {q:'Barolo is made from which grape?',a:'Nebbiolo',o:['Nebbiolo','Sangiovese','Barbera','Pinot Noir'],why:'Nebbiolo from Piedmont looks pale in the glass but packs big tannin and acidity, with notes of roses and tar.'},
+ {q:'Malbec found its modern fame in',a:'Argentina',o:['Argentina','Australia','Chile','South Africa'],why:'Malbec started in France but became a star in the high altitude vineyards of Mendoza, Argentina.'},
+ {q:'Syrah and Shiraz are',a:'The same grape',o:['The same grape','Cousins','A red and a white','A grape and a region'],why:'Same grape, different names. Shiraz is the name used in Australia and often signals a riper, jammier style.'},
+ {q:'Can a white wine be made from red grapes?',a:'Yes, the juice of most red grapes is clear',o:['Yes, the juice of most red grapes is clear','No, never','Only with food coloring','Only in California'],why:'Color comes from the skins. Press red grapes gently and keep the skins out and you get a white wine. Blanc de Noirs Champagne is made this way.'},
+ {q:'How does rosé get its pink color?',a:'Brief contact with red grape skins',o:['Brief contact with red grape skins','Mixing in fruit juice','Aging in pink oak','Adding cherries'],why:'Most rosé is made by letting red grape juice sit on its skins for a few hours, then pulling it off once it reaches the right shade.'},
+ {q:'A full bodied red is usually best served at about',a:'60 to 65 degrees',o:['60 to 65 degrees','40 degrees','75 degrees','Ice cold'],why:'Room temperature is an old cellar idea. A modern warm room makes reds taste flabby and boozy, so a slight chill helps.'},
+ {q:'Why decant a wine?',a:'To separate sediment and let it breathe',o:['To separate sediment and let it breathe','To make it sweeter','To add bubbles','To chill it fast'],why:'Decanting pours older wine off its sediment and gives young, tight wines some air to open up.'},
+ {q:'In wine talk, Old World mostly means',a:'Europe',o:['Europe','Napa','Anywhere with old vines','Wines over 20 years old'],why:'Old World means the traditional European regions. New World covers places like the US, Australia, Argentina and New Zealand.'},
+ {q:'Sauternes is',a:'A sweet white from Bordeaux',o:['A sweet white from Bordeaux','A dry red from Spain','A sparkling wine from Italy','A type of cork'],why:'Sauternes is made from grapes touched by noble rot, which concentrates the sugar. It is famous with foie gras and blue cheese.'},
+ {q:'A corked wine usually smells like',a:'Wet cardboard or a damp basement',o:['Wet cardboard or a damp basement','Vinegar','Fresh flowers','Cut grass'],why:'Cork taint comes from a compound called TCA. It mutes the fruit and leaves a musty smell. It is a flaw, so send it back.'},
+ {q:'Why hold a wine glass by the stem?',a:'Your hand warms the wine and smudges the bowl',o:['Your hand warms the wine and smudges the bowl','It is required by law','It makes the wine sweeter','It aerates the wine'],why:'It is practical, not snobby. Your hand warms the wine and leaves prints that make it hard to see the color.'},
+ {q:'The vintage on a label tells you',a:'The year the grapes were harvested',o:['The year the grapes were harvested','The year it was bottled','How old the vines are','When to drink it'],why:'Vintage is the harvest year, which matters because weather changes from year to year.'},
+ {q:'Oregon’s Willamette Valley is best known for',a:'Pinot Noir',o:['Pinot Noir','Zinfandel','Malbec','Moscato'],why:'Its cool climate is a lot like Burgundy’s, which makes it one of the best Pinot Noir regions in the US.'},
+ {q:'Port comes from',a:'Portugal',o:['Portugal','Spain','Italy','Puerto Rico'],why:'Port is a fortified wine from the Douro Valley. Brandy is added during fermentation, which stops it and leaves the wine sweet and strong.'},
+ {q:'What is a sommelier?',a:'A trained wine professional who helps guests choose',o:['A trained wine professional who helps guests choose','The person who makes the wine','A wine critic','A type of corkscrew'],why:'A somm knows the list, the food and the guest, and their job is to get the right glass in front of you.'},
+ {q:'Chianti is made mostly from',a:'Sangiovese',o:['Sangiovese','Nebbiolo','Merlot','Primitivo'],why:'Sangiovese is Tuscany’s signature grape, known for sour cherry, dried herbs and food friendly acidity.'}];
+function sommQuiz(el){runner(el,{id:'somm-quiz',items:QS,n:10,prompt:q=>`<p class="qp">${q.q}</p>`,ranks:[[10,'Perfect score. You earned your pin.'],[8,'Certified regular. Very impressive.'],[6,'Solid. A couple more tastings and you are there.'],[0,'Everybody starts somewhere. Ask us anything at the bar.']]})}
+
+/* ---------- Blind tasting ---------- */
+const WINES=[
+ {n:'Sauvignon Blanc',c:['Pale straw with a green tint.','Light to medium body, bone dry, with mouthwatering acidity.','Grapefruit, lime and passion fruit.','Fresh cut grass, green bell pepper, even a little jalapeño.','The Loire Valley calls it Sancerre. New Zealand made it famous all over again.'],p:'Zesty, green and bright. A go to with goat cheese, salads and anything with herbs.'},
+ {n:'Chardonnay',c:['Deep golden yellow.','Full body, dry, with moderate acidity and a creamy texture.','Ripe yellow apple, pear and lemon curd.','Butter, vanilla and toast from oak barrels.','It is the white grape of Burgundy, and California made the buttery style a household name.'],p:'The chameleon. Crisp and steely without oak, rich and buttery with it.'},
+ {n:'Riesling',c:['Pale lemon, almost water white.','Light body with very high acidity and a touch of sweetness.','Lime, green apple and white peach.','Honeysuckle and, as it ages, a funny note people call petrol.','Germany’s Mosel Valley grows it on some of the steepest vineyards on earth.'],p:'Electric acidity with fruit and flowers. One of the best wines in the world for spicy food.'},
+ {n:'Pinot Grigio',c:['Very pale lemon.','Light body, dry, crisp and easy.','Lemon, green apple and pear.','A little almond and wet stone. Nothing loud.','Northeast Italy pours oceans of it. In Alsace it goes by Pinot Gris and gets richer.'],p:'Clean, light and refreshing. Patio wine in the best sense.'},
+ {n:'Champagne',c:['Pale gold with a fine, steady stream of bubbles.','Light body, high acidity, usually dry.','Green apple, lemon and pear.','Brioche, toast and almond from aging on the yeast.','It can only come from one region northeast of Paris.'],p:'High acid bubbles with toasty depth. Pairs with almost everything, especially salty and fried food.'},
+ {n:'Provence rosé',c:['Pale salmon pink.','Light body, dry, crisp.','Strawberry, watermelon and citrus peel.','A hint of herbs and wet stone.','Southern France on the Mediterranean, usually a Grenache and Cinsault blend.'],p:'Dry, light and summery. Built for the beach, boards and long lunches.'},
+ {n:'Pinot Noir',c:['Pale, see through ruby.','Light body, high acidity, soft and silky tannins.','Cherry, raspberry and cranberry.','Mushroom, forest floor and baking spice.','Burgundy is its home, and Oregon’s Willamette Valley is the American heavyweight.'],p:'Delicate and earthy. The red that works with salmon, mushrooms and roast chicken.'},
+ {n:'Cabernet Sauvignon',c:['Deep, opaque purple.','Full body, high tannin, firm structure.','Blackcurrant, black cherry and plum.','Cedar, graphite, mint and vanilla.','It rules the Left Bank of Bordeaux and Napa Valley.'],p:'Bold, structured and age worthy. Steak’s best friend.'},
+ {n:'Merlot',c:['Medium to deep ruby.','Medium to full body with soft, round tannins.','Plum, black cherry and blackberry.','Chocolate, mocha and a little bay leaf.','The star of Bordeaux’s Right Bank, around Pomerol and Saint Émilion.'],p:'Plush and approachable. A crowd pleaser that deserves more respect than it gets.'},
+ {n:'Syrah',c:['Deep purple, nearly black.','Full body, medium to high tannin.','Blackberry, blueberry and black olive.','Black pepper, smoked meat and violets.','France’s northern Rhône, and in Australia it goes by another name.'],p:'Dark, peppery and savory. Great with grilled meats and barbecue.'},
+ {n:'Malbec',c:['Deep purple with a magenta rim.','Full body, medium tannin, smooth.','Blackberry, plum and dark cherry.','Violet, cocoa and a little sweet tobacco.','High altitude vineyards in Mendoza, Argentina.'],p:'Juicy and dark with a velvet finish. Easy to love with anything off the grill.'},
+ {n:'Sangiovese',c:['Medium ruby with an orange tinge.','Medium body, high acidity, firm tannin.','Sour cherry, red plum and strawberry.','Tomato leaf, dried oregano and leather.','Tuscany’s grape, the heart of Chianti and Brunello.'],p:'Savory and food loving. Made for pizza, pasta and a charcuterie board.'},
+ {n:'Tempranillo',c:['Medium ruby, often with a brick edge when aged.','Medium to full body, medium tannin.','Cherry, dried fig and tomato.','Leather, tobacco and dill or coconut from American oak.','Spain’s Rioja and Ribera del Duero.'],p:'Savory and spicy. A natural with Manchego, chorizo and lamb.'},
+ {n:'Nebbiolo',c:['Surprisingly pale garnet.','Full body with huge tannin and high acidity.','Cherry, raspberry and dried fruit.','Roses and tar, the classic description.','Piedmont, where it makes Barolo and Barbaresco.'],p:'Looks light, drinks like a heavyweight. Best with rich food or a few years in the cellar.'},
+ {n:'Zinfandel',c:['Deep ruby.','Full body, higher alcohol, medium tannin.','Blackberry jam, raspberry and fig.','Black pepper, sweet spice and smoke.','California made it famous, and in Italy it is called Primitivo.'],p:'Big, jammy and fun. Barbecue wine at its finest.'}];
+function blindTasting(el){
+ let flight,i,k,score,ans,opts;
+ function start(){flight=pick(WINES,6);i=0;score=0;newGlass()}
+ function newGlass(){k=1;ans=null;if(i>=flight.length)return draw();const w=flight[i];opts=shuffle([w.n,...pick(WINES.filter(x=>x.n!==w.n).map(x=>x.n),5)]);draw()}
+ const L=['Look','Structure','Nose','More aromas','Where it grows'];
+ function draw(){if(i>=flight.length){best('blind-tasting',score,false);play(score>=10?'win':'lose');const r=score>=25?'Master sommelier energy.':score>=18?'Seriously good palate.':score>=10?'Getting there. Your nose is waking up.':'Totally normal. Even the pros miss plenty blind.';
+   el.innerHTML=`<div class="qcard"><p class="qp">${score} of 30. ${r}</p><button class="btn" id="ag">Pour another flight</button></div>`;el.querySelector('#ag').onclick=start;return}
+  const w=flight[i],ok=ans!==null&&opts[ans]===w.n,pts=6-k;
+  el.innerHTML=`<div class="qcard"><div class="qmeta"><span>Glass ${i+1} of 6</span><span>Score ${score}</span></div><p class="qp">${ans===null?`What is in the glass? <span class="note">Worth ${pts} point${pts>1?'s':''} right now</span>`:w.n}</p>
+  <ul class="clues">${w.c.slice(0,ans===null?k:5).map((c,j)=>`<li><b>${L[j]}</b>${c}</li>`).join('')}</ul>
+  <div class="opts">${opts.map((o,j)=>`<button class="opt${ans!==null?(o===w.n?' right':j===ans?' wrong':''):''}" data-j="${j}" ${ans!==null?'disabled':''}>${o}</button>`).join('')}</div>
+  ${ans===null?`<div class="row" style="margin-top:14px"><button class="btn alt" id="mc" ${k>=5?'disabled':''}>Another clue</button></div>`:`<div class="expl"><b>${ok?`Got it. Plus ${pts}.`:'Not this time.'}</b> ${w.p}<br><span class="note">Curious? Ask the bar what is open in this style tonight.</span></div><div class="row" style="margin-top:14px"><button class="btn" id="nx">${i<5?'Next glass':'See your score'}</button></div>`}</div>`;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans=+b.dataset.j;const ok=opts[ans]===w.n;if(ok)score+=pts;play(ok?'right':'wrong');draw()});
+  const mc=el.querySelector('#mc');if(mc)mc.onclick=()=>{k++;play('pour');draw()};const nx=el.querySelector('#nx');if(nx)nx.onclick=()=>{i++;newGlass()}}
+ start()}
+
+/* ---------- Grape match ---------- */
+const GM=[['Malbec','Mendoza, Argentina','Malbec moved from southwest France to the Andes and became Argentina’s signature red.'],['Sangiovese','Tuscany, Italy','Chianti and Brunello di Montalcino are both built on Sangiovese.'],['Tempranillo','Rioja, Spain','Rioja’s classic reds lean on Tempranillo aged in oak.'],['Nebbiolo','Piedmont, Italy','Barolo and Barbaresco are 100 percent Nebbiolo.'],['Pinot Noir','Burgundy, France','Red Burgundy is Pinot Noir, and some of the most expensive wine on earth.'],['Riesling','Mosel, Germany','Mosel Riesling grows on slate slopes so steep they are worked by hand.'],['Sauvignon Blanc','Marlborough, New Zealand','Marlborough’s punchy, tropical style made Sauvignon Blanc a global hit in the 80s and 90s.'],['Glera','Veneto, Italy','Glera is the grape behind Prosecco.'],['Chenin Blanc','Loire Valley, France','Vouvray in the Loire is Chenin Blanc, from bone dry to sweet to sparkling.'],['Carménère','Chile','Long mistaken for Merlot, Carménère was rediscovered in Chile in 1994.']];
+function grapeMemory(el){
+ let cards,up,done,flips,lock,fact;
+ function start(){const s=pick(GM,8);cards=shuffle(s.flatMap((p,i)=>[{k:i,t:p[0],s:'Grape',f:p[2]},{k:i,t:p[1],s:'Home',f:p[2]}]));up=[];done=new Set;flips=0;lock=false;fact='Find each grape’s home.';draw()}
+ function tap(j){if(lock||done.has(j)||up.includes(j))return;up.push(j);play('flip');
+  if(up.length===2){flips++;const[a,b]=up;if(cards[a].k===cards[b].k&&a!==b){done.add(a);done.add(b);fact=cards[a].f;up=[];setTimeout(()=>play(done.size===16?'win':'right'),160);if(done.size===16)best('grape-memory',flips,true)}else{lock=true;setTimeout(()=>{up=[];lock=false;draw()},900)}}draw()}
+ function draw(){el.innerHTML=`<div class="duo"><div class="mem">${cards.map((c,j)=>{const show=done.has(j)||up.includes(j);return `<button class="mc${done.has(j)?' done':show?' up':''}" data-j="${j}" aria-label="${show?c.s+': '+c.t:'Face down card'}">${show?`<small>${c.s}</small>${c.t}`:''}</button>`}).join('')}</div>
+  <div class="side"><p class="big">${flips} <small>flips</small></p><p>${done.size===16?`<b>All matched in ${flips} flips.</b>`:''} ${fact}</p><button class="btn alt" id="ng">Shuffle a new deck</button></div></div>`;
+  el.querySelectorAll('.mc').forEach(b=>b.onclick=()=>tap(+b.dataset.j));el.querySelector('#ng').onclick=start}
+ start()}
+
+renderShelf();
+const h0=location.hash.slice(1);if(G.some(g=>g.id===h0))open(h0,true);
+}
+</script>
+</body>
+</html>

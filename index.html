@@ -88,7 +88,7 @@ svg.tee{width:100%;max-width:520px;display:block;margin:auto}svg.tee g.h{cursor:
 .sq{padding:0;border-radius:0;min-height:0;position:relative;display:grid;place-items:center;font-size:clamp(22px,6.5vw,44px);line-height:1}
 .sq.l{background:#ecd6b6}.sq.d{background:#8a5a35}.sq.sel{background:#e0b450}.sq.last{box-shadow:inset 0 0 0 999px rgba(224,180,80,.35)}.sq.chk{background:#c0392b}
 .sq.t::after{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(40,20,10,.45)}
-.pw,.pb{font-variant-emoji:text}.pw{color:#fffdf6;text-shadow:0 0 2px #000,0 1px 1px #000}.pb{color:#1b0f0a;text-shadow:0 0 2px rgba(255,240,220,.6)}
+.pw,.pb{font-variant-emoji:text;font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2","Noto Sans Symbols2","DejaVu Sans",sans-serif}.pw{color:#fffdf6;text-shadow:0 0 2px #000,0 1px 1px #000}.pb{color:#1b0f0a;text-shadow:0 0 2px rgba(255,240,220,.6)}
 .ck{width:76%;height:76%;border-radius:50%;display:grid;place-items:center;font-size:.55em;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.4)}
 .ck.r{background:#9b2335;color:#f5d27a}.ck.b{background:#1f1612;color:#e0b450;border:2px solid #5a4030}
 .mbox{background:var(--oak);border-radius:60px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,6fr) minmax(0,1fr);gap:10px;align-items:center;box-shadow:inset 0 0 0 6px var(--oakd)}
@@ -323,7 +323,7 @@ function checkers(el){
 
 /* ---------- Chess ---------- */
 function chess(el){
- const V={P:1,N:3,B:3,R:5,Q:9,K:0},GL={K:'&#9818;',Q:'&#9819;',R:'&#9820;',B:'&#9821;',N:'&#9822;',P:'&#9823;'};
+ const V={P:1,N:3,B:3,R:5,Q:9,K:0},GL={K:'&#9818;&#xFE0E;',Q:'&#9819;&#xFE0E;',R:'&#9820;&#xFE0E;',B:'&#9821;&#xFE0E;',N:'&#9822;&#xFE0E;',P:'&#9823;&#xFE0E;'};
  let B,st,sel,hist,mode='house',last,busy,counted;
  const inb=(r,c)=>r>=0&&r<8&&c>=0&&c<8,opp=c=>c==='w'?'b':'w';
  function init(){const bk='RNBQKBNR';B=Array.from({length:8},()=>Array(8).fill(null));for(let c=0;c<8;c++){B[0][c]='b'+bk[c];B[1][c]='bP';B[6][c]='wP';B[7][c]='w'+bk[c]}st={turn:'w',cr:{wK:1,wQ:1,bK:1,bQ:1},ep:null};sel=null;hist=[];last=null;busy=false;counted=false;draw()}

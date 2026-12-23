@@ -22,6 +22,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offs
 </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).has('embed')){document.documentElement.classList.add('embed');document.documentElement.dataset.theme='dark'}</script>
 
 <style>
 .hero{background:var(--wine);color:#f8ece4;padding:28px 0 44px;background-image:radial-gradient(circle at 85% -10%,rgba(224,180,80,.22),transparent 45%)}
@@ -41,6 +42,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offs
 .snd{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;gap:6px}
 .snd button{background:#2b1013;color:#f8ece4;border:1px solid rgba(224,180,80,.45);font-size:14px;padding:0 12px;box-shadow:0 4px 14px rgba(0,0,0,.35)}.snd button[aria-pressed=false]{opacity:.65}
 footer{padding-bottom:84px!important}
+@media(max-width:640px){.snd{position:static;justify-content:flex-end;padding:10px 20px 0;background:var(--wine)}.snd button{box-shadow:none}footer{padding-bottom:22px!important}}
+/* Inside another page (?embed=1): just the games, in the website's own dark look */
+.embed{--bg:#17100d;--card:#211713;--line:#3a2a22}
+.embed .top,.embed .hero h1,.embed .hero .lede,.embed #about,.embed footer{display:none}
+.embed .snd{position:static;justify-content:flex-end;padding:0 20px 6px;background:none}.embed .snd button{box-shadow:none}
+.embed .hero{background:none;padding:0 0 12px}.embed .room{margin-top:26px}.embed .room:first-child{margin-top:0}
+.embed .wrap{max-width:none;padding:0 2px}.embed .snd{padding:0 2px 10px}
+.embed #stage{padding:4px 0 12px}.embed.playing .hero{display:none}
 </style>
 <div class="snd" role="group" aria-label="Sound"><button id="mb"></button><button id="fb"></button></div>
 <header class="hero" id="home">
@@ -214,14 +223,19 @@ const low={'tee-game':1,'shut-the-box':1,'barrel-links':1,'grape-memory':1};
 
 function renderShelf(){$('#shelf').innerHTML=ROOMS.map(([k,t,d])=>`<div class="room" id="${k}"><h2>${t}</h2><p>${d}</p><div class="shelf">${G.filter(g=>g.room===k).map(g=>{const b=store.get(g.id);return `<button class="gcard" data-g="${g.id}"><span class="ic">${IC[g.ic]}</span><span><h3>${g.name}</h3><p>${g.blurb}</p><small>${b!=null?g.fmt(b):'Tap to play'}</small></span></button>`}).join('')}</div></div>`).join('');
  document.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{location.hash=b.dataset.g})}
+/* When embedded, tell the page around us how tall we are and when to bring the games into view */
+const EMBED=document.documentElement.classList.contains('embed');
+function tell(what){if(EMBED&&parent!==window)parent.postMessage({bbGameRoom:what,height:Math.ceil(document.body.getBoundingClientRect().height),game:current&&current.id},'*')}
+if(EMBED)new ResizeObserver(()=>tell('height')).observe(document.body);
 function showBest(){if(!current)return;const b=store.get(current.id);$('#stb').textContent=b!=null?current.fmt(b):''}
 function open(id,scroll){const g=G.find(x=>x.id===id);if(cleanup){cleanup();cleanup=null}
- if(!g){current=null;$('#stage').hidden=true;return}
+ document.documentElement.classList.toggle('playing',!!g);
+ if(!g){current=null;$('#stage').hidden=true;tell('top');return}
  current=g;$('#stage').hidden=false;$('#stt').textContent=g.name;$('#str').textContent=g.rules;showBest();
  const p=$('#play');p.innerHTML='<div></div>';cleanup=g.run(p.firstChild)||null;
- if(scroll)$('#stage').scrollIntoView({behavior:'smooth',block:'start'})}
-$('#back').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);open(null);$('#home').scrollIntoView({behavior:'smooth'})};
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(G.some(g=>g.id===h))open(h,true)});
+ if(EMBED)tell('top');else if(scroll)$('#stage').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#back').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);renderShelf();open(null);if(!EMBED)$('#home').scrollIntoView({behavior:'smooth'})};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(G.some(g=>g.id===h))open(h,true);else if(!h&&current){renderShelf();open(null)}});
 
 /* ---------- Tee game ---------- */
 function teeGame(el){
